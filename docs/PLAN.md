@@ -2068,3 +2068,62 @@ anything is final.
     - Pause round 4 step 2 (the new units) until the method exists?
 
     I recommend yes to both.
+
+### 13.9 Phase 1 results (1 Dec 2026): for your choice
+
+**Decisions taken on your "go with your recommendations":**
+- the adaptive method;
+- focus mode on by default in lessons;
+- exam timers kept;
+- all three layouts and both directions prototyped;
+- a plain white page;
+- paid fonts fetched privately at build;
+- round 4 step 2 (the new units) paused.
+
+**The reviewer kit was merged and deployed first.**
+
+**Where the prototypes are:**
+- `prototypes/` (development only: run `npm run dev`, then open `/prototypes/layouts.html?layout=a|b|c`, `/prototypes/d1.html` or `d2.html` with `?screen=home|step1|step3`, or `/prototypes/fonts.html`).
+- They are static pages with real content, not part of the app. **The production build doesn't include them, and nothing was deployed.**
+
+**Layouts** (screenshots at 1,280, 1,440, 1,920 and 375 px in `docs/plan-assets/round-5/phase-1/`, free fonts only):
+- All three fix the empty block, widen the page to 1,200–1,360 px, and keep the nav on one line from 1,280 px.
+- Phones are identical across A, B and C, in today's order.
+- In B and C, *Next stop* now lists the unit's four lessons with progress, so the block carries information instead of stretching.
+
+**Directions** (home in layout C, plus lesson steps 1 and 3 in focus mode, desktop and phone):
+- **1 · Czech modernist print:**
+  - big flat green fields;
+  - thick rules;
+  - oversized section numbers;
+  - Boxi for station names and numbers.
+- **2 · Wayfinding:**
+  - white panels;
+  - the line as the main graphic;
+  - a line-colour roundel;
+  - pictograms;
+  - Boxi only in the wordmark;
+  - in lessons, step progress drawn as stops on a metro line.
+- **Both:**
+  - drop cream, grain, shadows, clipped corners and pills;
+  - one progress indicator (steps of the current pattern) and one primary button per screen.
+- **Screenshots that show Boxi aren't in the repo:** the trial EULA allows evaluation only, so they were sent directly.
+
+**Fonts:**
+- **Boxi (trial, checked locally):**
+  - every Czech letter and Czech quotation marks;
+  - **one weight in 11 widths** (R250–R990, a width axis), not 11 weights;
+  - **lowercase is set as small capitals;**
+  - at narrow widths **D and O are hard to tell apart.**
+
+  Fine for a few big moments; not for headings learners must read quickly.
+- **Trial EULA (Heavyweight):** evaluation only; no converting to web fonts or embedding in anything sent over a network; licence terms confidential. So trial files live only in git-ignored `prototypes/local-fonts/`.
+- **Metron:** confirmed on Storm's own site: Czech among its languages, 12 fonts at USD 339 for the family. **No public trial download** (it seems to need an account).
+- **Storm's EULA forbids embedding its fonts in open-source or publicly available software**, which confirms the private-fetch approach is required for paid fonts in this public repo.
+- **Uni Grotesk:** Typotheque refuses automated access, so no trial yet.
+- **P1–P3 are therefore shown as "trial files needed"**, not with a stand-in. P4 (Jost, free) and Boxi + Jost are complete.
+
+**What's needed from you:**
+1. A layout: A, B or C.
+2. A direction: 1, 2, or the blend.
+3. For the font choice: the Metron and Uni Grotesk trial files (drop them in `prototypes/local-fonts/`, or send them to me), or choose between Boxi + Jost and all-Jost now.

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pražák prototype · fonts</title>
+<link rel="stylesheet" href="proto-fonts.css">
+<style>
+/*
+ * The font comparison (development only: trial fonts may be used for
+ * evaluation only, so this page is never deployed). Each pairing is shown on
+ * real screen fragments, with the pangram and every Czech letter at every
+ * weight. A pairing whose trial files aren't in prototypes/local-fonts/ says
+ * so instead of quietly falling back to another font.
+ */
+:root { --ink: #121212; --ink-2: #4b4b4b; --ink-3: #6e6e6e; --rule: #d9d9d9; --a: #00924a; --b: #f5b800; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 17px/1.5 'Jost', sans-serif; color: var(--ink); background: #fff; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 16px; }
+.mono { font: 500 12px/1.3 'Azeret Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.pairing { border-top: 6px solid var(--ink); padding: 18px 0 48px; }
+.pairing > h2 { font: 700 28px/1.2 'Jost', sans-serif; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.pairing > h2 small { font: 500 14px 'Azeret Mono', monospace; color: var(--ink-3); }
+.missing { background: var(--b); padding: 14px 16px; margin: 12px 0; font-weight: 600; }
+.missing code { font-family: 'Azeret Mono', monospace; font-size: 14px; }
+.screens { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 24px; margin-top: 16px; }
+.screen { border: 1px solid var(--ink); padding: 18px; min-width: 0; }
+.screen .t { font: 500 11px 'Azeret Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 12px; }
+.f-display { font-family: var(--font-display); font-weight: var(--display-weight); font-variation-settings: 'wdth' 560; line-height: .95; }
+.f-ui { font-family: var(--font-ui); }
+.f-mono { font-family: var(--font-mono); }
+.station { font-size: 54px; margin: 6px 0 10px; }
+.next { background: var(--a); color: #fff; padding: 14px; margin-top: 8px; }
+.next b { display: block; font-size: 26px; line-height: 1.1; }
+.btn { display: inline-block; background: var(--ink); color: #fff; padding: 12px 18px; font-weight: 600; margin-top: 12px; }
+.say { font-size: 34px; line-height: 1.15; font-weight: 600; }
+.say mark { background: none; color: inherit; font-weight: 800; text-decoration: underline; text-decoration-color: var(--a); text-decoration-thickness: .1em; text-underline-offset: .12em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--rule); }
+th { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+td.c { font: 500 13px var(--font-mono); }
+td b { font-weight: 800; }
+.spec { margin-top: 22px; display: grid; gap: 4px; }
+.spec .row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; border-bottom: 1px solid var(--rule); padding: 4px 0; }
+.spec .row span:last-child { font-size: 26px; line-height: 1.25; overflow-wrap: anywhere; }
+.spec.display .row span:last-child { font-size: 40px; }
+header.top { padding: 28px 0 12px; }
+header.top h1 { font: 800 40px/1.1 'Jost', sans-serif; }
+@media (max-width: 1023px) { .screens { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="mono">Prototype · development only (trial fonts: evaluation only, never deployed)</div>
+  <h1>Font pairings</h1>
+  <p>Each pairing on real screen fragments, then the pangram and every Czech letter at every weight. Boxi is one weight in eleven widths (R250 narrow to R990 wide), and sets lowercase as small capitals.</p>
+</header>
+<main class="wrap" id="root"></main>
+
+<template id="pairing">
+<section class="pairing">
+  <h2><span class="name"></span><small class="desc"></small></h2>
+  <div class="note"></div>
+  <div class="screens">
+    <div class="screen"><div class="t">Home · next stop</div>
+      <div class="f-mono mono" style="color:var(--ink-3)">Příští zastávka · Next stop</div>
+      <div class="f-display station">Nádraží Veleslavín</div>
+      <div class="f-ui"><div class="next"><span class="f-mono" style="font-size:11px;letter-spacing:.08em">LEKCE 2 / 4</span><b>Dám si kávu, prosím</b>Coffee and lunch near the office · about 4 minutes</div><span class="btn">Pokračovat · Continue →</span></div>
+    </div>
+    <div class="screen f-ui"><div class="t">Lesson · step 1</div>
+      <div class="f-mono mono">Poslechněte si · Listen and look</div>
+      <p class="say" lang="cs" style="margin:10px 0 6px">Dám si <mark>kávu</mark>, prosím.</p>
+      <p style="color:var(--ink-2)">I'll have a coffee, please.</p>
+      <p style="margin-top:14px;border-top:1px solid var(--ink);padding-top:10px"><b lang="cs">káva → kávu</b>: what you order takes the 4th case; feminine <b>-a</b> becomes <b>-u</b>. Žluťoučký kůň: <i>Řekněte, co si dáte.</i></p>
+    </div>
+    <div class="screen f-ui"><div class="t">Grammar · model noun žena</div>
+      <table><thead><tr><th>Pád</th><th>Singulár</th><th>Plurál</th></tr></thead><tbody>
+        <tr><td class="c">1. kdo, co</td><td>žen<b>a</b></td><td>žen<b>y</b></td></tr>
+        <tr><td class="c">2. koho, čeho</td><td>žen<b>y</b></td><td>žen<b>ø</b></td></tr>
+        <tr><td class="c">3. komu, čemu</td><td>žen<b>ě</b></td><td>žen<b>ám</b></td></tr>
+        <tr><td class="c">4. koho, co</td><td>žen<b>u</b></td><td>žen<b>y</b></td></tr>
+        <tr><td class="c">5. oslovení</td><td>žen<b>o</b></td><td>žen<b>y</b></td></tr>
+        <tr><td class="c">6. o kom, o čem</td><td>žen<b>ě</b></td><td>žen<b>ách</b></td></tr>
+        <tr><td class="c">7. s kým, s čím</td><td>žen<b>ou</b></td><td>žen<b>ami</b></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="spec ui"></div>
+  <div class="spec display"></div>
+</section>
+</template>
+
+<script>
+const PANGRAM = 'Příliš žluťoučký kůň úpěl ďábelské ódy.';
+const LETTERS = 'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ áčďéěíňóřšťúůýž „Ano,“ řekl. ‚Ne.‘';
+const pairings = [
+  { cls: 'p1', name: 'P1 · Boxi + Uni Grotesk + Azeret Mono', desc: 'yours', ui: 'Uni Grotesk', display: 'Boxi', needs: ['Uni Grotesk'], uiWeights: [400, 500, 700] },
+  { cls: 'p2', name: 'P2 · Boxi + Metron + Azeret Mono', desc: 'metro heritage', ui: 'Metron', display: 'Boxi', needs: ['Metron'], uiWeights: [400, 500, 700] },
+  { cls: 'p3', name: 'P3 · Metron + Uni Grotesk + Azeret Mono', desc: 'no Boxi', ui: 'Uni Grotesk', display: 'Metron', needs: ['Metron', 'Uni Grotesk'], uiWeights: [400, 500, 700] },
+  { cls: 'interim', name: 'P4a · Boxi + Jost + Azeret Mono', desc: 'Boxi with the free text face', ui: 'Jost', display: 'Boxi', needs: [], uiWeights: [300, 400, 500, 600, 700, 800] },
+  { cls: 'p4', name: 'P4 · Jost + Azeret Mono', desc: 'entirely free (OFL)', ui: 'Jost', display: 'Jost', needs: [], uiWeights: [300, 400, 500, 600, 700, 800] },
+  { cls: 'current', name: 'Today · Bricolage Grotesque + Mluvka + Azeret Mono', desc: 'for comparison', ui: 'Mluvka', display: 'Bricolage Grotesque', needs: [], uiWeights: [400, 500, 700] },
+];
+const BOXI_WIDTHS = [250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 990];
+(async () => {
+  const root = document.getElementById('root');
+  const only = new URLSearchParams(location.search).get('p');
+  for (const p of pairings) {
+    if (only && only !== p.cls) continue;
+    // A font counts as present only if its file actually loads.
+    const missing = [];
+    for (const f of p.needs) { try { const faces = await document.fonts.load(`400 20px "${f}"`, 'Ř'); if (!faces.length) missing.push(f); } catch { missing.push(f); } }
+    const node = document.getElementById('pairing').content.cloneNode(true);
+    const sec = node.querySelector('section');
+    sec.classList.add(p.cls); sec.id = p.cls;
+    sec.querySelector('.name').textContent = p.name;
+    sec.querySelector('.desc').textContent = p.desc;
+    if (missing.length) {
+      sec.querySelector('.note').innerHTML = `<p class="missing">Trial files needed: ${missing.join(' and ')}. Put the .woff2 files in <code>prototypes/local-fonts/</code> (names in proto-fonts.css). Not shown with a stand-in font, so nothing here misleads.</p>`;
+      sec.querySelector('.screens').remove(); sec.querySelectorAll('.spec').forEach((s) => s.remove());
+      root.append(node); continue;
+    }
+    const ui = sec.querySelector('.spec.ui');
+    ui.innerHTML = `<div class="mono">${p.ui}: every weight</div>` + p.uiWeights.map((w) => `<div class="row"><span class="mono">${w}</span><span lang="cs" style="font-family:'${p.ui}';font-weight:${w}">${PANGRAM} ${LETTERS}</span></div>`).join('');
+    const disp = sec.querySelector('.spec.display');
+    if (p.display === 'Boxi') disp.innerHTML = `<div class="mono" style="margin-top:12px">Boxi: every width (one weight)</div>` + BOXI_WIDTHS.map((w) => `<div class="row"><span class="mono">R${w}</span><span lang="cs" style="font-family:'Boxi';font-variation-settings:'wdth' ${w}">${PANGRAM} ${LETTERS}</span></div>`).join('');
+    else if (p.display !== p.ui) disp.innerHTML = `<div class="mono" style="margin-top:12px">${p.display} (display)</div>` + [400, 700].map((w) => `<div class="row"><span class="mono">${w}</span><span lang="cs" style="font-family:'${p.display}';font-weight:${w}">${PANGRAM}</span></div>`).join('');
+    root.append(node);
+  }
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

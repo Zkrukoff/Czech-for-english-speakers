@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" class="interim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pražák prototype · Direction 2 · Wayfinding system</title>
+<link rel="stylesheet" href="proto-fonts.css">
+<style>
+/*
+ * Direction 2: the wayfinding system. After the 1970s Prague metro signage:
+ * the app as an information system. A strict grid from sign panels, colour
+ * only for line and level, hierarchy straight from signage (where you are:
+ * huge; what's next: large; detail: small), pictograms where they carry
+ * meaning, calm white space, almost no decoration. Boxi only for the wordmark.
+ */
+:root { --ink: #121212; --ink-2: #4b4b4b; --ink-3: #6e6e6e; --page: #fff; --panel: #f2f3f2; --rule: #d9d9d9; --a: #00924a; --a-deep: #006b37; --b: #f5b800; --c: #e2231a; --u: 8px; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 18px/1.5 var(--font-ui); color: var(--ink); background: var(--page); }
+a { color: inherit; }
+.mono { font: 500 13px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 16px; }
+header { border-bottom: 1px solid var(--ink); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 24px; }
+.wordmark { font-family: var(--font-display); font-size: 34px; font-variation-settings: 'wdth' 520; text-decoration: none; display: flex; align-items: center; gap: 12px; line-height: 1; }
+.roundel { width: 40px; height: 40px; border-radius: 50%; background: var(--a); color: #fff; display: inline-grid; place-items: center; font: 700 22px/1 var(--font-ui); flex: none; }
+.roundel.sm { width: 28px; height: 28px; font-size: 15px; }
+header nav { display: flex; gap: 2px; }
+header nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 500; font-size: 16px; }
+header nav a[aria-current] { font-weight: 700; box-shadow: inset 0 -4px 0 var(--a); }
+header nav sup { font: 600 12px var(--font-mono); background: var(--b); color: var(--ink); padding: 0 5px; margin-left: 6px; vertical-align: 2px; }
+.menu { display: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); align-items: center; font-weight: 600; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 24px; background: var(--ink); color: #fff; font-weight: 600; font-size: 18px; text-decoration: none; border: 0; }
+.arrow { font-size: 22px; line-height: 1; }
+/* Home grid (layout C) */
+.grid { display: grid; grid-template-columns: 360px 1fr 1fr; gap: 0 48px; margin-top: 40px; }
+.panel-h { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 8px; margin-bottom: 4px; }
+.line { list-style: none; padding: 0; position: relative; margin-top: 8px; }
+.line li { position: relative; padding: 10px 0 14px 46px; }
+.line li::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 10px; background: var(--a); }
+.line li:first-child::before { top: 18px; } .line li:last-child::before { bottom: auto; height: 18px; }
+.line .dot { position: absolute; left: 6px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); }
+.line .done .dot { background: var(--ink); }
+.line .wait .dot { border: 3px dashed var(--ink-3); }
+.line .st { font-weight: 700; font-size: 20px; line-height: 1.2; }
+.line .u { font-size: 15px; color: var(--ink-2); }
+.line .wait .st { color: var(--ink-3); font-weight: 500; }
+.here-card { background: var(--a); color: #fff; padding: 18px 18px 20px; margin: 10px 0 4px; }
+.here-card .mono { color: rgba(255,255,255,.9); }
+.here-card h1 { font-size: 40px; line-height: 1.02; font-weight: 800; letter-spacing: -.01em; margin: 6px 0 8px; }
+.here-card .btn { background: #fff; color: var(--ink); margin-top: 14px; width: 100%; justify-content: space-between; }
+.here-card ol { list-style: none; padding: 0; margin-top: 16px; font-size: 15px; }
+.here-card ol li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.4); }
+.here-card ol b { font: 600 13px var(--font-mono); width: 18px; }
+.line .here .dot { background: var(--b); }
+.sign { padding: 14px 0 18px; border-bottom: 1px solid var(--rule); }
+.sign:last-child { border-bottom: 0; }
+.sign h3 { font-size: 24px; line-height: 1.2; font-weight: 700; margin: 4px 0 2px; }
+.sign p { color: var(--ink-2); }
+.count { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+.count b { font: 800 56px/1 var(--font-ui); }
+.go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--ink); }
+.week { display: flex; gap: 6px; margin-top: 10px; }
+.week span { width: 36px; text-align: center; font: 600 12px var(--font-mono); padding: 6px 0; border: 1px solid var(--ink); }
+.week .on { background: var(--ink); color: #fff; }
+.pict { width: 44px; height: 44px; flex: none; }
+.with-pict { display: flex; gap: 14px; align-items: flex-start; }
+.guides { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.guides a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.guides b { font-size: 19px; display: block; } .guides span { color: var(--ink-2); font-size: 15px; }
+footer { margin-top: 64px; border-top: 1px solid var(--ink); padding: 18px 0 40px; font-size: 14px; color: var(--ink-2); }
+/* Lesson (focus mode) */
+.focus { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); }
+.bar { display: flex; align-items: center; gap: 18px; padding: 12px 16px; border-bottom: 1px solid var(--ink); }
+.bar .x { min-width: 44px; min-height: 44px; display: grid; place-items: center; font-size: 26px; text-decoration: none; }
+.trip { flex: 1; max-width: 560px; display: flex; align-items: center; position: relative; }
+.trip::before { content: ""; position: absolute; left: 10px; right: 10px; height: 6px; background: var(--rule); }
+.trip i { position: relative; flex: 1; display: flex; justify-content: center; }
+.trip i::after { content: ""; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 4px solid var(--ink-3); }
+.trip i.done::after { background: var(--ink); border-color: var(--ink); }
+.trip i.now::after { background: var(--b); border-color: var(--ink); width: 24px; height: 24px; }
+.trip-fill { position: absolute; left: 10px; height: 6px; background: var(--a); }
+.stage { max-width: 880px; width: 100%; margin: 0 auto; padding: 48px 16px; }
+.say { font-size: clamp(34px, 4vw, 54px); line-height: 1.15; font-weight: 600; margin: 14px 0 6px; }
+.say mark { background: none; color: inherit; font-weight: 800; text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .12em; text-decoration-color: var(--a); }
+.en { color: var(--ink-2); font-size: 20px; }
+.play { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 22px 0 14px; border: 2px solid var(--ink); background: #fff; font: 600 18px var(--font-ui); margin-top: 22px; }
+.play svg { width: 28px; height: 28px; }
+.rulebox { margin-top: 32px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; border-top: 1px solid var(--ink); padding-top: 16px; font-size: 20px; }
+.casechip { font: 600 13px var(--font-mono); letter-spacing: .06em; border: 1px solid var(--ink); padding: 3px 8px; white-space: nowrap; }
+.hint { display: inline-flex; gap: 12px; align-items: baseline; background: var(--panel); padding: 8px 14px; font-size: 18px; margin-top: 14px; }
+.answer { border-bottom: 3px solid var(--ink); padding: 0 6px; }
+.feedback { margin-top: 28px; border-left: 10px solid var(--a); padding: 6px 0 6px 18px; font-size: 20px; }
+.feedback strong { display: block; font-size: 26px; }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border-top: 1px solid var(--ink); }
+.actions .inner { max-width: 880px; width: 100%; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 1023px) {
+  header nav { display: none; } .menu { display: inline-flex; }
+  .grid { grid-template-columns: 1fr; margin-top: 16px; }
+  .guides { grid-template-columns: 1fr; }
+  .stage { padding: 28px 16px; }
+  .rulebox { grid-template-columns: 1fr; }
+  .wide-only { display: none; }
+  .bar { gap: 10px; } .trip i::after { width: 16px; height: 16px; border-width: 3px; } .trip i.now::after { width: 20px; height: 20px; }
+  .hint { flex-wrap: wrap; } .hint .mono { width: 100%; }
+  .actions .inner a { white-space: nowrap; } .actions { padding: 12px; } .btn { padding: 0 14px; gap: 8px; font-size: 17px; }
+}
+.proto { background: #111; color: #fff; font: 500 13px var(--font-mono); padding: 6px 16px; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="proto" id="proto"></div>
+<div id="root"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-review" viewBox="0 0 48 48"><path d="M10 24a14 14 0 0 1 24-10l4 4M38 24a14 14 0 0 1-24 10l-4-4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M38 8v10H28M10 40V30h10" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+  <symbol id="i-tram" viewBox="0 0 48 48"><rect x="11" y="12" width="26" height="25" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18 12l6-6 6 6M11 25h26M15 42l4-5M33 42l-4-5" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 19h32M16 6v8M32 6v8" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 48 48"><path d="M8 18h8l10-8v28l-10-8H8z" fill="currentColor"/><path d="M32 16a10 10 0 0 1 0 16M36 10a17 17 0 0 1 0 28" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+</svg>
+
+<template id="home">
+<header><div class="wrap">
+  <a class="wordmark" href="#"><span class="roundel" aria-hidden="true">A</span>Pražák</a>
+  <a href="#" class="menu">Menu</a>
+  <nav aria-label="Main"><a href="#" aria-current="page">Home</a><a href="#">Review<sup>2</sup></a><a href="#">Exam</a><a href="#">Sounds</a><a href="#">Grammar</a><a href="#">Guides</a><a href="#">Wallet</a><a href="#">Settings</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="grid">
+    <section aria-label="Line A">
+      <div class="panel-h"><span class="mono" style="color:var(--ink)">Linka A</span><span class="mono">5 z 18 lekcí</span></div>
+      <ol class="line">
+        <li class="done"><span class="dot"></span><div class="st">Petřiny</div><div class="u">Meeting people at work</div></li>
+        <li class="here"><span class="dot"></span><div class="mono" style="color:var(--ink)">Jste zde · You are here</div><div class="st">Nádraží Veleslavín</div>
+          <div class="here-card"><div class="mono">Příští zastávka · Next stop</div><h1>I'd like…</h1><p>Coffee and lunch near the office. Lesson 2 of 4, about 4 minutes.</p><a class="btn" href="#">Pokračovat · Continue <span class="arrow">→</span></a>
+            <ol><li><b>1</b>Ordering a drink · done</li><li style="font-weight:700"><b>2</b>I'd like… · now</li><li><b>3</b>How much is it?</li><li><b>4</b>The bill, please</li></ol></div></li>
+        <li><span class="dot"></span><div class="st">Bořislavka</div><div class="u">Getting around and commuting</div></li>
+        <li><span class="dot"></span><div class="st">Dejvická</div><div class="u">People at work</div></li>
+        <li><span class="dot"></span><div class="st">Hradčanská</div><div class="u">Vy, or ty?</div></li>
+        <li class="wait"><span class="dot"></span><div class="st">Malostranská</div><div class="u">Being written</div></li>
+      </ol>
+    </section>
+    <section aria-label="Now">
+      <div class="panel-h"><span class="mono" style="color:var(--ink)">Teď · Now</span></div>
+      <div class="sign with-pict"><svg class="pict" aria-hidden="true"><use href="#i-review"/></svg><div style="flex:1"><div class="mono">Opakování · Review</div><div class="count"><b>2</b><span>due now<br><span style="color:var(--ink-2);font-size:15px">about 2 minutes</span></span></div><a class="go" href="#">Review now <span class="arrow">→</span></a></div></div>
+      <div class="sign with-pict"><svg class="pict" aria-hidden="true"><use href="#i-tram"/></svg><div><div class="mono">Dnešní jízda · Today's ride</div><h3>Practise for your commute</h3><a class="go" href="#">Set your stations <span class="arrow">→</span></a></div></div>
+      <div class="sign"><div class="mono">Jízdenka · Your ticket</div><h3>4 days this week</h3><div class="week" aria-label="Practised Monday, Tuesday, Thursday, Friday"><span class="on">PO</span><span class="on">ÚT</span><span>ST</span><span class="on">ČT</span><span class="on">PÁ</span><span>SO</span><span>NE</span></div></div>
+    </section>
+    <section aria-label="Today">
+      <div class="panel-h"><span class="mono" style="color:var(--ink)">Dnes · Pondělí 30. 11.</span></div>
+      <div class="sign with-pict"><svg class="pict" aria-hidden="true"><use href="#i-cal"/></svg><div><div class="mono">Svátek · Name day</div><h3 lang="cs">Ondřej</h3><p>Colleagues may bring cake. Say <b lang="cs">Všechno nejlepší k svátku!</b></p></div></div>
+      <div class="sign"><div class="mono">Příští svátek · Next holiday</div><div class="count"><b>24</b><span>days to <b style="font:inherit;font-weight:700">Štědrý den</b><br><span style="color:var(--ink-2);font-size:15px">Christmas Eve, Thursday</span></span></div></div>
+      <div class="sign"><div class="mono">Idiom týdne · Week 49</div><h3 lang="cs">V tom je zakopaný pes.</h3><p>"That's where the dog is buried": that's the real catch.</p></div>
+    </section>
+  </div>
+  <section style="margin-top:48px" aria-label="Guides">
+    <div class="panel-h"><span class="mono" style="color:var(--ink)">Průvodce · Guides</span></div>
+    <div class="guides">
+      <a href="#"><span><b>Czech culture and traditions</b><span>Customs, holidays, Christmas and Easter</span></span><span class="arrow">→</span></a>
+      <a href="#"><span><b>Getting around Prague</b><span>Metro, trams, night lines, tickets</span></span><span class="arrow">→</span></a>
+      <a href="#"><span><b>Settling in</b><span>The flat, the bank, the doctor</span></span><span class="arrow">→</span></a>
+      <a href="#"><span><b>Sport</b><span>Hockey, football and the chants</span></span><span class="arrow">→</span></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Pražák · Emergency: 112 · Progress stays in this browser · Czech not yet checked by a native speaker (0 of 3,134 items)</div></footer>
+</template>
+
+<template id="lesson">
+<div class="focus">
+  <div class="bar">
+    <a class="x" href="#" aria-label="Leave the lesson">×</a>
+    <div class="trip"><span class="trip-fill"></span><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="roundel sm" aria-hidden="true">A</span><span class="mono" style="color:var(--ink);white-space:nowrap"><span class="wide-only">I'd like… · </span><span class="stepname"></span></span>
+  </div>
+  <div class="stage"></div>
+  <div class="actions"><div class="inner"><a href="#" style="min-height:44px;display:inline-flex;align-items:center">Why? · Proč?</a><a class="btn" href="#" id="primary"></a></div></div>
+</div>
+</template>
+
+<template id="step1">
+  <div class="mono">Poslechněte si · Listen and look</div>
+  <p class="say" lang="cs">Dám si <mark>kávu</mark>, prosím.</p>
+  <p class="en">I'll have a coffee, please.</p>
+  <button class="play" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Poslechnout · Listen</button>
+  <div class="rulebox"><span class="casechip">4. pád · akuzativ</span><span><b lang="cs">káva → kávu</b>: what you order takes the 4th case; feminine <b>-a</b> becomes <b>-u</b>.</span></div>
+</template>
+<template id="step3">
+  <div class="mono">Nová věta · A new sentence</div>
+  <p class="say" lang="cs">Dám si <span class="answer">polévku</span>, prosím.</p>
+  <p class="en">I'll have the soup, please.</p>
+  <span class="hint"><span class="mono">Nápověda · Hint</span><b lang="cs">polévka → ?</b><span class="casechip">4. pád</span></span>
+  <div class="feedback" role="status"><strong lang="cs">Správně.</strong><span lang="cs">polévk<b>u</b></span>: feminine <b>-a → -u</b>, just like <span lang="cs">káv<b>u</b></span>.</div>
+  <p style="color:var(--ink-2);margin-top:12px">Next: the same pattern with no hint.</p>
+</template>
+
+<script>
+const screen = new URLSearchParams(location.search).get('screen') || 'home';
+document.getElementById('proto').textContent = 'PROTOTYPE · DIRECTION 2 · WAYFINDING SYSTEM · ' + { home: 'HOME', step1: 'LESSON · STEP 1 (SEE AND HEAR)', step3: 'LESSON · STEP 3 (NEW SENTENCE WITH A HINT)' }[screen];
+const root = document.getElementById('root');
+if (screen === 'home') root.append(document.getElementById('home').content.cloneNode(true));
+else {
+  root.append(document.getElementById('lesson').content.cloneNode(true));
+  root.querySelector('.stage').append(document.getElementById(screen).content.cloneNode(true));
+  root.querySelector('.stepname').textContent = screen === 'step1' ? 'krok 1 z 5' : 'krok 3 z 5';
+  const n = screen === 'step1' ? 1 : 3;
+  const trip = root.querySelector('.trip'); trip.setAttribute('aria-label', `Step ${n} of 5`);
+  [...trip.querySelectorAll('i')].forEach((e, i) => (e.className = i < n - 1 ? 'done' : i === n - 1 ? 'now' : ''));
+  trip.querySelector('.trip-fill').style.width = `${((n - 1) / 4) * 100 * 0.96}%`;
+  document.getElementById('primary').innerHTML = (screen === 'step1' ? 'Dál · Next' : 'Pokračovat · Continue') + ' <span class="arrow">→</span>';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" class="p4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pražák prototype · home layouts</title>
+<link rel="stylesheet" href="proto-fonts.css">
+<style>
+/* Layout wireframes in a neutral style: the question here is arrangement, not look. */
+:root { --ink: #111; --ink-2: #4a4a4a; --ink-3: #6b6b6b; --rule: #d8d8d8; --page: #fff; --panel: #f4f4f2; --a: #00924a; --b: #f5b800; --c: #e2231a; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 17px/1.5 var(--font-ui); color: var(--ink); background: var(--page); }
+a { color: inherit; }
+.wrap { margin: 0 auto; padding: 0 16px; max-width: var(--maxw, 1000px); }
+header { border-bottom: 2px solid var(--ink); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
+.logo { font-weight: 800; font-size: 26px; letter-spacing: -.02em; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+nav a { text-decoration: none; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; font-size: 16px; }
+nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--ink); }
+nav .badge { background: var(--b); font: 600 12px var(--font-mono); padding: 1px 6px; margin-left: 6px; }
+.label { font: 500 12px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+h2.sec { font: 500 12px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); border-top: 2px solid var(--ink); padding-top: 10px; margin-bottom: 14px; }
+.mod { padding: 16px 0 18px; border-top: 1px solid var(--rule); }
+.mod:first-of-type { border-top: 0; }
+.mod p { color: var(--ink-2); }
+.big { font: 800 40px/1 var(--font-display); letter-spacing: -.02em; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.next { background: var(--a); color: #fff; padding: 24px; }
+.next .label { color: rgba(255,255,255,.85); }
+.next h3 { font: 800 44px/1.05 var(--font-display); margin: 6px 0 4px; letter-spacing: -.02em; }
+.next .btn { background: #fff; color: var(--ink); margin-top: 16px; }
+.lessons { list-style: none; padding: 0; margin-top: 22px; border-top: 1px solid rgba(255,255,255,.5); counter-reset: l; }
+.lessons li { counter-increment: l; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.35); font-size: 15px; }
+.lessons li::before { content: counter(l) ". "; font-family: var(--font-mono); font-size: 13px; }
+.lessons .ok { opacity: .8; } .lessons .ok::after { content: " · done"; font-size: 13px; } .lessons .now { font-weight: 700; } .lessons .now::after { content: " · now"; font-size: 13px; }
+.B .top { align-items: start; }
+.due { font: 800 48px/1 var(--font-display); }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.namely { font-weight: 700; font-size: 22px; }
+.idiom { font: 700 26px/1.15 var(--font-display); }
+/* Horizontal line map */
+.map { padding: 22px 0 8px; }
+.map ol { list-style: none; padding: 0; display: flex; justify-content: space-between; position: relative; }
+.map ol::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 6px; background: var(--a); }
+.map li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; width: 0; flex: 1; }
+.map .dot { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); position: relative; }
+.map .done .dot { background: var(--ink); }
+.map .here .dot { background: var(--b); }
+.map .todo .dot { border-style: dashed; border-color: var(--ink-3); }
+.map .name { transform: rotate(35deg); transform-origin: left top; white-space: nowrap; position: absolute; top: 34px; left: 40%; }
+.map li { padding-bottom: 86px; } .map ol { margin-top: 14px; }
+.legend { font-size: 13px; color: var(--ink-3); }
+/* Vertical line (C, and every phone) */
+.vline { list-style: none; padding: 0; position: relative; }
+.vline li { position: relative; padding: 6px 0 14px 40px; }
+.vline li::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 6px; background: var(--a); }
+.vline li:first-child::before { top: 14px; } .vline li:last-child::before { bottom: auto; height: 14px; }
+.vline .dot { position: absolute; left: 2px; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); }
+.vline .done .dot { background: var(--ink); } .vline .here .dot { background: var(--b); } .vline .todo .dot { border-style: dashed; border-color: var(--ink-3); }
+.vline .st { font-weight: 700; font-size: 19px; } .vline .todo .st { color: var(--ink-3); font-weight: 500; }
+.vline .u { font-size: 14px; color: var(--ink-2); }
+.vline .here .inline { margin-top: 10px; }
+.guides { list-style: none; padding: 0; columns: 2; column-gap: 40px; }
+.guides li { break-inside: avoid; border-top: 1px solid var(--rule); padding: 12px 0; }
+.guides b { display: block; font-size: 19px; }
+.tag { font: 500 12px var(--font-mono); color: var(--ink-3); }
+.ticket { display: flex; gap: 6px; margin-top: 8px; } .ticket span { width: 22px; height: 30px; border: 2px solid var(--ink); } .ticket .on { background: var(--ink); }
+.wall { display: flex; gap: 4px; margin: 8px 0; } .wall span { width: 26px; height: 26px; background: var(--panel); } .wall .on { background: var(--a); }
+footer { border-top: 2px solid var(--ink); margin-top: 48px; padding: 20px 0 40px; font-size: 14px; color: var(--ink-2); }
+/* ---- Grids per option ---- */
+.grid { display: grid; gap: 32px; }
+@media (min-width: 1024px) {
+  .A { --maxw: 1200px; } .A .grid { grid-template-columns: 7fr 5fr; align-items: start; }
+  .B { --maxw: 1240px; } .B .top { grid-template-columns: 8fr 4fr; align-items: stretch; } .B .band { grid-template-columns: 1fr 1fr 1fr; }
+  .C { --maxw: 1280px; } .C .grid { grid-template-columns: 340px 1fr; align-items: start; } .C aside { position: sticky; top: 16px; }
+  .C .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .phone-only { display: none; }
+}
+@media (min-width: 1440px) { .A { --maxw: 1280px; } .B { --maxw: 1320px; } .C { --maxw: 1360px; } }
+@media (max-width: 1023px) {
+  .desk-only { display: none; }
+  .grid, .B .top, .B .band { display: block; }
+  .next h3 { font-size: 34px; }
+  /* As in the app today: the nav scrolls sideways on phones. */
+  header .wrap { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 8px; }
+  nav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; justify-content: flex-start; }
+}
+.optname { background: var(--ink); color: #fff; font: 500 13px var(--font-mono); padding: 6px 16px; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="optname" id="optname"></div>
+<header><div class="wrap">
+  <span class="logo">Pražák</span>
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Home</a><a href="#">Review<span class="badge">2</span></a><a href="#">Exam</a><a href="#">Sounds</a><a href="#">Grammar</a><a href="#">Guides</a><a href="#">Wallet</a><a href="#">Settings</a>
+  </nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap">Pražák · Emergency: 112 · Progress stays in this browser · Czech not yet checked by a native speaker (0 of 3,134 items)</div></footer>
+
+<template id="t-next"><section class="next"><div class="label">Příští zastávka · Next stop</div><h3>Nádraží Veleslavín</h3><p style="color:#fff">I'd like… · Coffee and lunch near the office · lesson 2 of 4 · about 4 minutes</p><a class="btn" href="#">Pokračovat · Continue</a><ol class="lessons"><li class="ok">Ordering a drink</li><li class="now">I'd like…</li><li>How much is it?</li><li>The bill, please</li></ol></section></template>
+<template id="t-due"><div class="mod"><div class="label">Opakování · Review</div><div class="row"><span><span class="due">2</span> due now</span><a href="#">Review now</a></div></div></template>
+<template id="t-ride"><div class="mod"><div class="label">Dnešní jízda · Today's ride</div><p>Practise for the length of your commute.</p><a href="#">Set your stations</a></div></template>
+<template id="t-words"><div class="mod"><div class="label">Moje slova · Your words</div><p>Saw a new word today? Save it.</p></div></template>
+<template id="t-exam"><div class="mod"><div class="label">Zkouška A2 · The exam</div><p>Preparing for the permanent-residence exam? Practise it part by part.</p></div></template>
+<template id="t-ticket"><div class="mod"><div class="label">Jízdenka · Your ticket</div><p>4 days of practice this week.</p><div class="ticket"><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span></span><span></span></div></div></template>
+<template id="t-wall"><div class="mod"><div class="label">Tvoje stěna · Your wall</div><div class="wall"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span></div><p>5 of 22 circles</p></div></template>
+<template id="t-today"><div class="mod"><div class="label">Dnes · Pondělí 30. listopadu</div><p class="namely">Svátek má Ondřej</p><p>Name day: colleagues may bring cake. Say <b lang="cs">Všechno nejlepší k svátku!</b></p><div class="row" style="margin-top:12px"><span><b>Štědrý den</b> · Christmas Eve</span><span class="due" style="font-size:32px">24 <span style="font-size:15px">days</span></span></div></div></template>
+<template id="t-idiom"><div class="mod"><div class="label">Idiom týdne · Week 49</div><p class="idiom" lang="cs">V tom je zakopaný pes.</p><p>"That's where the dog is buried": that's the real catch.</p></div></template>
+<template id="t-sos"><div class="mod"><div class="label">V nouzi · Emergency</div><p>Numbers and phrase cards. Works offline.</p></div></template>
+<template id="t-guides"><section style="margin-top:40px"><h2 class="sec">Průvodce · Guides</h2><ul class="guides">
+<li><b>Czech culture and traditions</b><span class="tag">Česká kultura a tradice</span><p>Customs at work and home, all 13 public holidays, Christmas and Easter.</p></li>
+<li><b>Getting around Prague</b><span class="tag">Pražská MHD</span><p>Metro, trams, buses and night lines; tickets and inspectors.</p></li>
+<li><b>Settling in</b><span class="tag">Zabydlení</span><p>The flat, the bank, the doctor and the post office.</p></li>
+<li><b>Sport</b><span class="tag">Sport</span><p>Hockey, football, the chants, and how to go to a game.</p></li></ul></section></template>
+<template id="t-map"><section class="map desk-only" aria-label="Line A"><div class="label" style="margin-bottom:8px">Jedeme · On your way · <b style="color:var(--ink)">Linka A</b> · 5 of 18 lessons</div><ol>
+<li class="done"><span class="dot"></span><span class="name">Nemocnice Motol</span></li><li class="done"><span class="dot"></span><span class="name">Petřiny</span></li><li class="here"><span class="dot"></span><span class="name"><b>Nádraží Veleslavín</b></span></li><li><span class="dot"></span><span class="name">Bořislavka</span></li><li><span class="dot"></span><span class="name">Dejvická</span></li><li><span class="dot"></span><span class="name">Hradčanská</span></li><li class="todo"><span class="dot"></span><span class="name">Malostranská</span></li><li class="todo"><span class="dot"></span><span class="name">Staroměstská</span></li><li><span class="dot"></span><span class="name">Můstek</span></li><li><span class="dot"></span><span class="name">Muzeum</span></li><li class="todo"><span class="dot"></span><span class="name">Náměstí Míru</span></li><li class="todo"><span class="dot"></span><span class="name">Jiřího z Poděbrad</span></li><li class="todo"><span class="dot"></span><span class="name">Flora</span></li></ol></section></template>
+<template id="t-vline"><ol class="vline" aria-label="Line A">
+<li class="done"><span class="dot"></span><div class="st">Petřiny</div><div class="u">Meeting people at work</div></li>
+<li class="here"><span class="dot"></span><div class="st">Nádraží Veleslavín</div><div class="u">You are here · Coffee and lunch</div><div class="inline desk-only"></div></li>
+<li><span class="dot"></span><div class="st">Bořislavka</div><div class="u">Getting around and commuting</div></li>
+<li><span class="dot"></span><div class="st">Dejvická</div><div class="u">People at work</div></li>
+<li><span class="dot"></span><div class="st">Hradčanská</div><div class="u">Vy, or ty?</div></li>
+<li class="todo"><span class="dot"></span><div class="st">Malostranská</div><div class="u">Being written</div></li></ol></template>
+
+<script>
+const opt = (new URLSearchParams(location.search).get('layout') || 'a').toUpperCase();
+document.body.classList.add(opt);
+document.getElementById('optname').textContent = 'PROTOTYPE · LAYOUT ' + opt + ' · ' + { A: 'Do / Today', B: 'Timetable board', C: 'The line as the spine' }[opt];
+const t = (id) => document.getElementById('t-' + id).content.cloneNode(true);
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; kids.forEach((k) => e.append(k)); return e; };
+const main = document.getElementById('main');
+const wide = matchMedia('(min-width: 1024px)').matches;
+// Phones keep today's order in every option: line, next stop, then the modules.
+const phone = () => [el('div', 'phone-only', t('vline')), t('next'), t('ride'), t('due'), t('wall'), t('exam'), t('words'), t('today'), t('idiom'), t('sos'), t('guides')];
+if (!wide) main.append(...phone());
+else if (opt === 'A') {
+  main.append(t('map'), el('div', 'grid',
+    el('div', '', el('h2', 'sec', 'Teď · What to do now'), t('next'), t('due'), t('ride'), t('words')),
+    el('div', '', el('h2', 'sec', 'Dnes v Praze · Today in Prague'), t('ticket'), t('today'), t('idiom'), t('exam'), t('wall'), t('sos'))), t('guides'));
+} else if (opt === 'B') {
+  main.append(t('map'), el('div', 'grid top', t('next'), el('div', '', t('due'), t('ticket'), t('ride'))),
+    el('h2', 'sec', 'Dnes v Praze · Today in Prague'), el('div', 'grid band', el('div', '', t('today')), el('div', '', t('idiom'), t('wall')), el('div', '', t('exam'), t('words'), t('sos'))), t('guides'));
+} else {
+  const line = t('vline');
+  line.querySelector('.inline').append(t('next'));
+  main.append(el('div', 'grid', el('aside', '', el('h2', 'sec', 'Linka A · 5 of 18 lessons'), line),
+    el('div', '', el('div', 'cols', el('div', '', el('h2', 'sec', 'Teď · Now'), t('due'), t('ride'), t('words')), el('div', '', el('h2', 'sec', 'Dnes · Today'), t('ticket'), t('today'))),
+      el('div', 'cols', el('div', '', t('idiom')), el('div', '', t('exam'), t('wall'), t('sos'))), t('guides'))));
+}
+</script>
+</body>
+</html>
