@@ -3,3 +3,6 @@ dist
 *.tsbuildinfo
 .DS_Store
 *.bundle
+
+# Trial fonts for local evaluation only: never commit (licence)
+prototypes/local-fonts/

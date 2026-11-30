@@ -34,6 +34,7 @@ describe('Emergency cards', () => {
     const shell = readFileSync('src/components/AppShell.tsx', 'utf8');
     expect(shell.slice(shell.indexOf('<footer'))).toContain('to="/emergency"');
     expect(shell.slice(shell.indexOf('const NAV'), shell.indexOf('];', shell.indexOf('const NAV')))).not.toContain('emergency');
-    expect(readFileSync('src/features/home/HomePage.tsx', 'utf8')).toContain('to="/emergency"');
+    // A plain link, or the home page's linkCard helper.
+    expect(readFileSync('src/features/home/HomePage.tsx', 'utf8')).toMatch(/to="\/emergency"|linkCard\('\/emergency'/);
   });
 });

@@ -75,6 +75,12 @@
   --font-ui-alt: 'Bricolage Grotesque', sans-serif;              /* the brief's fallback, at text optical size */
   --font-mono: 'Azeret Mono', ui-monospace, monospace;           /* labels, tables, timetables */
   --font-read: 'Yrsa', Georgia, serif;                           /* long-form guide articles only */
+  /* Poster headers: station names, page titles, big section numbers. Today's
+     bold display face until Boxi is licensed; then only these four change. */
+  --font-poster: var(--font-display);
+  --poster-weight: 800;
+  --poster-variation: "opsz" 96, "wdth" 88;
+  --poster-tracking: -0.02em;
 
   /* Modular scale, ratio 1.25 from 1rem (sm is the half step). */
   --step--2: 0.6875rem; /* 11px    map labels and tiny marks only (strip map, gender mark) */
@@ -142,4 +148,13 @@
   --stamp-blend: normal;
   --stamp-red: #F47B6B; --stamp-blue: #86BDD3;
   color-scheme: dark;
+}
+
+/* Development only: the Boxi trial, when its file is present locally
+   (src/lib/posterFont.ts). Never on the live site until Boxi is licensed. */
+:root.poster-boxi {
+  --font-poster: 'Boxi', var(--font-display);
+  --poster-weight: 400;
+  --poster-variation: "wdth" 520;
+  --poster-tracking: 0;
 }

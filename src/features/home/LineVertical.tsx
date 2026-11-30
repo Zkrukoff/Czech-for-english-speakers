@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Line, Stop } from '@/content/loader';
 import { LineBadge } from '@/components/ui';
@@ -10,15 +10,17 @@ import type { StopState } from './LineStrip';
 const LINE_BG = { A: 'bg-line-a', B: 'bg-line-b', C: 'bg-line-c' } as const;
 
 /**
- * The line running top to bottom, for phones: station names straight, with
- * what's taught there in English underneath (phones can't hover). Shows the
- * stops around "you are here", and unfolds to the whole line.
+ * The line running top to bottom (phones, and the desktop home's left
+ * column): station names straight, with what's taught there underneath.
+ * Shows the stops around "you are here", and unfolds to the whole line.
+ * `atCurrent` is shown under the current station, so on desktop the next
+ * stop opens in place on the line.
  */
-export function LineVertical({ line, stateOf, homeKey }: { line: Line; stateOf: (s: Stop) => StopState; homeKey?: string }) {
+export function LineVertical({ line, stateOf, homeKey, atCurrent, initialCount = 6 }: { line: Line; stateOf: (s: Stop) => StopState; homeKey?: string; atCurrent?: ReactNode; initialCount?: number }) {
   const [all, setAll] = useState(false);
   const here = Math.max(0, line.stops.findIndex((s) => stateOf(s) === 'current'));
   const from = all ? 0 : Math.max(0, here - 1);
-  const to = all ? line.stops.length : Math.min(line.stops.length, from + 6);
+  const to = all ? line.stops.length : Math.min(line.stops.length, from + initialCount);
   const shown = line.stops.slice(from, to);
 
   return (
@@ -59,6 +61,7 @@ export function LineVertical({ line, stateOf, homeKey }: { line: Line; stateOf: 
                   </span>
                 </span>
               </Link>
+              {state === 'current' && atCurrent && <div className="relative z-[1] mb-3 ml-[3.25rem]">{atCurrent}</div>}
             </li>
           );
         })}
