@@ -1461,3 +1461,242 @@ trustworthy the app is.
     pages.
   - **Lighthouse wasn't run this step:** it needs a downloaded package, which
     the permission settings blocked.
+
+## 11. Round 4: proposal (18 Nov 2026, for approval)
+
+**Where things stand.**
+- Round 3 closed the method gaps: listening, word order, aspect, about 1,650
+  deck words, and the exam track.
+- Most of the audit is done.
+- What's left falls into three kinds:
+  1. **People work** that code can only make easier: native review (C1/A8)
+     and recordings (C2/A1). About 3,000 Czech items are now unreviewed.
+  2. **Line A stops early.** Its 5 units (18 lessons) cover meeting people,
+     the café, getting around, colleagues and vy/ty. The exam's topics of
+     housing, health, free time, weather and education have decks but no
+     lessons. **The past and future tenses are never drilled**, though the
+     exam's story task requires the past.
+  3. **Audit leftovers:**
+     - Home and navigation (I2, I3, N5); the nav now has 8 items;
+     - first-load speed (I8 content split, N4 fonts, N6);
+     - unverified culture and holiday facts (I9);
+     - Czech subtitles on a few pages (N2).
+
+### 11.1 Suggested order
+
+| Step | Contents | Why now | Effort |
+|---|---|---|---|
+| **1** | **A kit for reviewers and voice talent.** `npm run export:review` writes review sheets by priority batch (id, Czech, English, what to check), and `npm run import:review` applies corrections and marks items reviewed. A recording script (clip id, text, speaker) plus a drop-in folder that updates the audio manifest. A one-page brief for reviewers. | People are the bottleneck. This makes their hours count and turns "reviewed" from a hand edit into a checked process. | S–M, about 3–4 days |
+| **2** | **Line A, part 2: four new units.** u06 *Minulý víkend* · last weekend (past tense, free time) at Malostranská. u07 *U lékaře* · at the doctor's (health, *bolí mě*, dative) at Staroměstská, completing Part 1 before the Václavák check. u08 *Hledám byt* · finding a flat (housing, prepositions with the locative, *chtěl bych*) at Náměstí Míru. u09 *Plány* · plans and the weather (future tense, perfective vs imperfective future) at Jiřího z Poděbrad. Each unit has 4 lessons in the current format (dialogue with listen-first, vocabulary, explanation, mixed exercises including listening, reading, word order and aspect), a unit check and missions, and links to its decks and exam tasks. | The biggest remaining learning gap, and the one the exam needs. | L, about 3–4 weeks |
+| **3** | **Home and navigation, then speed.** Screenshots first, then a lighter Home for new learners (one first step, not two), grouped navigation (8 items → about 5), and no duplicate entry points. Then split the course content so each screen loads what it needs (I8), and preload fonts (N4). Measure Home (N6). | Home has grown every round; the first download is about 537 kB gzipped and growing. | M + M, about 1.5–2 weeks |
+| **4** | **Facts and finishing.** Verify the culture guide, holiday customs, settling-in specifics and name days against sources, with dates (I9). Add about 150 A2 words by frequency, aiming for 40% of A2. Czech subtitles where missing (N2). | Unverified facts are the other trust gap, after the Czech itself. | M, about 1 week |
+| later | Graded reading, one 50–150-word text per lesson (A6), and shadowing with model audio (A4), once recordings exist. | Both work far better with real audio. | L |
+
+**Total: about 6–8 weeks.** As before, each step gets its own detailed plan
+section before any code, and nothing is merged or deployed without your say.
+
+### 11.2 Decisions (defaults unless you say otherwise)
+
+1. **The reviewer kit comes first,** before more content. Step 2 adds roughly
+   1,000 more Czech items. Without reviewers lined up, that grows the
+   unreviewed pile, so recruiting should start now, in parallel. I can draft
+   the brief and a short call for reviewers you could post.
+2. **Four units, not more.** Part 2 ends at Jiřího z Poděbrad. Flora and
+   beyond wait until review catches up.
+3. **The Home and navigation redesign starts from screenshots and a short
+   proposal** for you to approve, as the audit suggested. No redesign
+   without your sign-off.
+4. **Graded reading and shadowing wait for recordings.**
+
+## 12. Round 4, step 1: a kit for reviewers and voice talent
+
+**Order approved 18 Nov 2026.** People are now the bottleneck:
+- **3,097 Czech items** are marked `nativeReviewed: false`, and none are
+  reviewed;
+- **46 recordings** are named in the content, and **none exist**.
+
+This step builds no lessons. It makes each hour a reviewer or speaker gives
+count, and makes "reviewed" a checked process rather than a hand edit.
+
+### 12.1 Review sheets
+
+- **`npm run review:export`** writes spreadsheets (CSV, UTF-8; opens in
+  Excel, Google Sheets or Numbers) to `review/`, one per batch. Each row is
+  one item:
+  - **Key**: a stable address, e.g. `units/u01/l01/vocab/v-ahoj`.
+  - **Area, Czech, English**, and **context**: the exercise prompt, the
+    dialogue setting, or where it appears.
+  - **What to check**, from the item type, plus the specific questions
+    already in REVIEW_NEEDED.md.
+  - Columns for the reviewer: **verdict** (OK / Fix / Unsure),
+    **corrected Czech**, **comment**, **initials**.
+- **Explanation and grammar pages** (Markdown) are one row per page, with a
+  link to the page in the app. Corrections there come as comments, which I
+  apply by hand.
+- **`npm run review:import <file.csv>`**:
+  - **OK** marks the item reviewed.
+  - **Fix** replaces the Czech, but only in plain fields. A fix that touches
+    lens markup, an exercise's accepted answers or a sentence other items
+    depend on goes to `review/fixes-to-apply.md` and stays unreviewed until
+    it's applied.
+  - **Unsure** and blank rows change nothing.
+  - The import then runs the full content validation and refuses if anything
+    breaks.
+  - Each import appends to `content/REVIEW_LOG.json`: date, initials,
+    counts. Initials only, never names or contact details.
+- **Batches, in priority order:**
+
+  | # | What | Items (approx.) | Why first |
+  |---|---|---|---|
+  | 1 | Emergency cards and phrases | 40 | Wrong Czech in an emergency does the most harm |
+  | 2 | Line A, units 1–2 (vocabulary, dialogues, exercises, explanations) | 330 | What every learner sees first |
+  | 3 | Pronunciation and the alphabet | 90 | Teaches the sounds; small |
+  | 4 | Deck 1 and the 300 example sentences | 450 | The most frequent words |
+  | 5 | Mock exam 1 and the speaking models | 40 tasks | Learners copy the models aloud |
+  | 6 | Phrase deck | 50 | Formulaic Czech, used daily |
+  | 7+ | Everything else, by area | about 2,100 | |
+
+- **Visible progress:** the footer line "Czech content awaiting native
+  review" becomes a live count, e.g. "312 of 3,097 items checked by a native
+  speaker". Settings → Sources shows it by area.
+
+### 12.2 Recording scripts and drop-in audio
+
+- **Stable recording ids for everything spoken**, derived from content ids,
+  so nothing needs editing by hand:
+
+  | Content | Id pattern |
+  |---|---|
+  | Dialogue lines | `dlg-<lesson>-<n>` |
+  | Lesson vocabulary | `voc-<id>` |
+  | Phrases | `chunk-<id>` |
+  | Exam listening lines | `exam-<task>-<item>-<n>` |
+  | Existing alphabet and *Overheard* clips | kept as they are |
+
+  The players (dialogues, listen buttons, exam audio) look these ids up. A
+  listed recording plays and the "computer voice" label goes away; anything
+  unlisted keeps the labelled voice. The audio player will check the
+  manifest before trying a file, so unrecorded items no longer request
+  missing files.
+- **`npm run audio:script`** writes a recording script per batch, as a CSV
+  and a printable page:
+  - the id;
+  - exactly what to say (lens markup removed; the spoken form where the
+    content gives one);
+  - the speaker role (A/B in dialogues);
+  - notes such as "station announcement: official wording".
+- **Batches:**
+
+  | # | What | Clips |
+  |---|---|---|
+  | R1 | Sounds, minimal pairs, the door announcement | 15 |
+  | R2 | Line A dialogues | 135 |
+  | R3 | Line A vocabulary | 199 |
+  | R4 | *Overheard in Prague* | about 31 |
+  | R5 | Phrases | 48 |
+  | R6 | Exam listening | 139 |
+  | | **Total** | **about 570** |
+
+- **`npm run audio:import <folder>`** takes files named by id (mp3, m4a or
+  ogg; no conversion), checks each id is in a script, copies it to
+  `public/audio/` and adds it to the manifest with the speaker and licence
+  from `content/audio/speakers.json`. Unknown ids are reported, not imported.
+  Then `npm test` runs. Minimal pairs and listening exercises switch
+  themselves on as their clips arrive, as they already do.
+
+### 12.3 The brief
+
+- `docs/REVIEWERS.md`: one page for reviewers. What we need, how to fill the
+  sheet, roughly how long a batch takes, the house rules (natural Prague
+  Czech at A1–A2; the standard form taught, the spoken form noted; vy and ty
+  as each lesson sets), and how they're credited.
+- `docs/AUDIO.md` gets the same for speakers: room, distance, speed, file
+  naming, two voices for dialogues.
+- **A short call for reviewers and speakers,** for you to post wherever you
+  like. I won't post anything.
+- **A consent and licence note** for speakers and reviewers to agree to.
+  Default: recordings under CC BY 4.0, credited by name or initials as each
+  person chooses. **This is a template, not legal advice.**
+
+### 12.4 Checks
+
+- An export → edit → import round trip on a temporary copy of the content:
+  - OK marks reviewed;
+  - Fix in a plain field applies;
+  - Fix in lens markup or answers is held back;
+  - a bad key or a broken result is refused and changes nothing.
+- Keys are stable: exporting twice gives the same keys.
+- Recording ids are unique and deterministic.
+- An imported clip plays, and its "computer voice" label goes away.
+- No change to learners' data.
+
+### 12.5 Order and effort
+
+On `round-4-step1`, one commit, **about 3–4 days**, then QA and a push. Not
+merged or deployed until you say so.
+
+### 12.6 Decisions (defaults unless you say otherwise)
+
+1. **The batch order above:** emergency first, then what learners see first.
+2. **CSV sheets,** not a review website. Sheets work in any spreadsheet app,
+   need no accounts, and keep everything in the repo. A review page inside
+   the app could come later if reviewers want it.
+3. **Risky fixes are held back for me to apply by hand,** never applied
+   automatically.
+4. **Credits by name or initials,** as each reviewer or speaker prefers, on
+   Settings → Sources.
+5. **Recordings under CC BY 4.0, with written consent.** You may prefer
+   assignment to the project. Tell me and I'll change the template.
+
+### 12.7 As built (18 Nov 2026)
+
+- **Review sheets:**
+  - 3,134 items: 3,097 Czech items in JSON plus 37 pages (20 grammar pages
+    and 17 lesson explanations).
+  - **41 sheets** of about an hour each, rather than 13 batches. The
+    batches keep the planned order, but big ones are split by estimated
+    time, e.g. batch 2 into 3 parts and the word decks into many. The
+    sheets are committed in `review/`, so they can be downloaded from
+    GitHub. `review/README.md` lists them with item counts and times.
+  - **Keys** address items by id where they have one, and by position
+    otherwise (dialogue lines, phrases). The import refuses any row whose
+    Czech changed since export, so a stale sheet can't overwrite newer
+    text.
+  - **Auto-applied fixes:** 2,152 of the 3,097 items have a single plain
+    `cs` field and no answers or lens markup. Fixes to anything else go to
+    `review/fixes-to-apply.md`.
+  - **Pages:** grammar pages are marked reviewed in their frontmatter.
+    Lesson explanations have no flag, so their reviews are kept in
+    `review/log.json`.
+  - **Reformatting:** six compactly formatted JSON files (verb tables,
+    noun tables, name days, the warm-up) get reformatted the first time a
+    review touches them. The data is unchanged.
+- **Recording scripts:** 567 clips in 6 scripts (R1 has 13 clips, not the
+  15 I estimated), each as a printable page and a CSV in `review/audio/`.
+  Recording ids are derived from the content, and a test checks the app and
+  the scripts agree.
+- **Two audio bugs fixed** that would have broken the first real
+  recordings:
+  - the player assumed every file was `.mp3`;
+  - it resolved when a clip started, not when it ended, so a recorded
+    dialogue would have played all its lines at once.
+
+  It now looks clips up in the manifest and plays them line by line.
+  Unrecorded items request nothing. Checked in the browser with a
+  temporary clip: only the recorded line offered playback without a Czech
+  voice, and only its file was fetched.
+- **In the app:** the footer shows the live count ("Czech not yet checked by
+  a native speaker (0 of 3,134 items)"), and Settings → Sources shows it by
+  area, with credits and a link to the reviewers' guide.
+- **Docs:** `docs/REVIEWERS.md`; `docs/AUDIO.md`, rewritten with the
+  recording guide and the consent and licence template (marked as not legal
+  advice); `docs/CALL_FOR_HELP.md`, with short and long versions to post.
+- **Checks:**
+  - 298 tests pass, including new kit tests that run the export and import
+    on a copy of the content:
+    - OK and plain fixes apply;
+    - risky fixes are held back;
+    - stale rows and unknown keys are skipped;
+    - a failed validation rolls everything back;
+    - audio import refuses a speaker without consent.
+  - Build, typecheck, `check:targets` and `check:offline` pass.
