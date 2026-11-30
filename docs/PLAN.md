@@ -1700,3 +1700,371 @@ merged or deployed until you say so.
     - a failed validation rolls everything back;
     - audio import refuses a speaker without consent.
   - Build, typecheck, `check:targets` and `check:offline` pass.
+
+## 13. Round 5: learning method, desktop layout, visual redesign, fonts (proposal, 30 Nov 2026)
+
+**Your request:**
+- an ADHD-friendly lesson method built on repetition;
+- better use of desktop space;
+- a redesign that stops looking AI-generated;
+- new fonts with Czech character.
+
+**Process:** plan first, then approval before code. Nothing here is built yet. Where I think there's a better way than what you asked for, I say so and give the reason. The open questions are collected in §13.8.
+
+Screenshots of the current app (taken 30 Nov) are in `docs/plan-assets/round-5/`.
+
+### 13.1 The learning method
+
+#### Your idea, and what I'd change
+
+Your sequence is:
+1. Show one example with the ending highlighted and audio.
+2. Remove it.
+3. Practise the same pattern from memory.
+
+It's close to well-supported practice. I'd change two details:
+
+- **Recalling the same thing seconds after seeing it mostly tests working
+  memory.** The learner is reading off what's still in their head. Effortful
+  retrieval after a short gap is what builds durable memory. So between seeing
+  and recalling, put one or two other quick items.
+- **Practising only the identical sentence doesn't show the pattern was
+  understood.** New sentences with the same pattern do.
+
+So I recommend your fading version, made adaptive:
+
+| Step | The learner sees | Support |
+|---|---|---|
+| 1 · See and hear | One sentence in a situation, the ending highlighted, a play button, one line of rule ("Feminine nouns: *-a → -u* after *vidím*") | Full example |
+| 2 · Complete | The same sentence with the ending blanked: tap or type it | Completion |
+| (gap) | One quick item from something already known (a word, an older pattern) | — |
+| 3 · New, with a hint | A new sentence with the base form and a hint (*kava → ? · 4. pád*) | Partial |
+| (gap) | Another known item | — |
+| 4 · New, no help | A new sentence, base form only | None |
+| 5 · Comes back | Step 2's sentence again, three to five items later: the whole word typed | None |
+| **Solid** | Two unaided answers right in a row → the pattern goes to spaced review (FSRS, already in the app) and can be mixed into later sessions | — |
+
+- **Adaptive fading:** a wrong answer steps support back one level for the next item; it doesn't restart.
+- **Repeats within the session:** an item comes back after roughly 2, then 4, then 8 other items. Then spaced review takes over across days.
+- **Older patterns are mixed in only once the new one is "solid".** The current interleaving mixes them in from the start, so this changes what we did in round 3.
+
+#### What the evidence says
+
+These are standard references I'm citing from knowledge; I didn't re-open each paper for this plan.
+
+| Principle | Evidence | Notes |
+|---|---|---|
+| Retrieval practice (testing yourself beats rereading) | **Strong:** Roediger & Karpicke 2006; meta-analyses by Rowland 2014 and Adesope et al. 2017 | The core of the method |
+| Spacing across days | **Strong:** Cepeda et al. 2006 (meta-analysis) | Already in the app (FSRS) |
+| Worked examples, then fading support | **Strong for novices** (Sweller; Renkl & Atkinson 2003) | Mostly from maths and science; for grammar, **moderate** by analogy |
+| Removing support as skill grows | **Moderate:** the expertise-reversal effect, Kalyuga et al. | Why steps fade |
+| Practise until correct, then space it out | **Strong:** successive relearning, Rawson & Dunlosky | The "two right in a row" rule |
+| Gaps that *grow* within a session versus equal gaps | **Mixed:** Karpicke & Roediger 2007 found equal spacing as good or better for long-term retention | Growing gaps are a design judgment; what matters most is that there *is* a gap |
+| Blocked practice first, mixing after | **Moderate:** interleaving helps you tell patterns apart (Rohrer); for brand-new material, blocking first is common practice | Partly design judgment |
+| Highlighting the ending | **Weak to moderate:** signalling (Mayer); in language learning, visual "input enhancement" has small, inconsistent effects (Lee & Huang 2008) | Cheap and harmless, so worth doing; don't expect much from it |
+| One concept per screen, short segments | **Moderate:** the segmenting principle (Mayer); cognitive load theory | |
+| Immediate feedback | **Moderate:** for learners with ADHD, immediate reinforcement matters more than for others (Luman et al. 2005; Sonuga-Barke's work on delay aversion) | The app already does this |
+| ADHD-specific app design | **Weak:** little controlled research on language apps for ADHD | Short sessions, a clear end, no clutter, focus mode and audio are sensible **design judgments**, not proven effects |
+| Streaks | **Weak and double-edged:** they can motivate, but a broken streak can shame | Keep the ticket, never show loss (see below) |
+
+#### Applying the ADHD principles
+
+- **One concept per screen.** The lesson's "Grammar" step today is a long
+  reading page (`current-lesson-1440.jpg`): two grammar topics and a culture
+  note before the learner does anything. It becomes the sequence above. The
+  full explanation stays available as a **"Why?" reference**, one tap away,
+  never in the way.
+- **Very little reading before acting:** at most two lines before the first
+  answer.
+- **Short sessions with a clear end:** each lesson is split into "stops" of
+  about 3–5 minutes. The progress bar shows the stops left, and the end screen
+  says what was learned and offers one next step.
+- **Instant feedback:** after every answer, with the one-line "why" that already
+  exists.
+- **One obvious next step:** one primary button per screen, everywhere. Home's
+  first action is always *Pokračovat · Continue*.
+- **No timers or pressure in lessons.** The exam mocks keep their timers,
+  because the real exam has them and practice mode already has none.
+- **Visible progress** within the session (the stops).
+- **The ticket stays, and missing a day never shows a loss:** no "streak broken"
+  message. I'll check the current wording against this.
+- **Focus mode:** a toggle in any lesson or review session that hides the header,
+  navigation and footer. Only the exercise, the stops bar and an exit remain.
+  Esc or the exit button leaves; the choice is remembered. Respects reduced
+  motion.
+- **Audio for every example:**
+  - the labelled computer voice now, recordings as they arrive (the step 1
+    kit);
+  - every example sentence gets a recording id;
+  - **no autoplay;** the play button is big and first in reading order.
+
+#### What it takes
+
+- **A new lesson-step engine**, *Krok za krokem*: a session queue with gaps,
+  support levels and a "solid" rule. It reuses the existing exercise types and
+  checker; new are the support levels (example, blank, hint, none) and the
+  in-session scheduling.
+- **Content:** each grammar point needs
+  - one context sentence with the ending marked;
+  - three or four new sentences with hint data.
+
+  Units 1–5 have about 25 grammar points, so about 100–125 new Czech sentences.
+  They all go into review; some existing exercises can be reused.
+- **Round 4, step 2 (the four new units) should wait until this exists,** so
+  they're written in the new format once, not converted later.
+
+### 13.2 The desktop layout
+
+**What's wrong now** (`current-home-1440.jpg`, `current-home-1920-top.jpg`):
+- The dark *Příští zastávka* panel stretches to match a right column of ten
+  stacked boxes, so about two thirds of it is empty.
+- The content is about 1,000 px wide even at 1,920 px.
+- **The nav is cut off at 1,440 px** ("Set…"): a bug in any layout.
+
+**Options** (all keep mobile exactly as it is):
+
+- **A · Do / Today.** Two columns by purpose.
+  - The left column is "what to do now": *Next stop* (sized to its content),
+    then reviews due, *Today's ride* and the exam card.
+  - The right column is "today in Prague": the name day and next holiday, the
+    idiom of the week, the ticket.
+  - The width grows to about 1,200 px at 1,440 and above.
+  - Simple and clear.
+- **B · Timetable board.**
+  - A wide first row: *Next stop* with reviews and the ticket beside it.
+  - Then a three-column band: Today, Idiom, Your words/Exam.
+  - Then guides.
+  - An asymmetric 8/4 grid, wider container.
+- **C · The line as the spine (my recommendation, if it tests well).**
+  - On desktop the metro line becomes a vertical, sticky column on the left,
+    like the station wall panels and the phone layout.
+  - *Next stop* opens inline at your current station.
+  - Today's modules sit in a column on the right.
+  - It's the most "Pražák" of the three and uses the space for the thing the
+    app is about.
+  - More work than A or B.
+
+**How you choose:** I build all three behind a temporary switch (not visible
+to learners) and send screenshots at **1,280, 1,440 and 1,920 px**, plus
+**375 px** to show mobile is unchanged. You pick; I build that one properly.
+The nav fix (grouping, I2/I3 from the audit) comes with it, in whichever form.
+
+### 13.3 Why it looks AI-generated: an honest audit
+
+Several of these came from the original brief (§3 of PRAZAK_BRIEF) and from
+DESIGN.md's own "anti-AI checklist", which swapped one set of tropes for
+another. All of them are my implementation.
+
+1. **The cream "paper" background with a grain overlay** (`--paper #F5EFE3`,
+   `texture.css`). Now one of the most recognisable AI-design signatures.
+2. **Everything is a bordered card with a solid offset shadow** ("neo-brutalist"):
+   - Home's right column is ten of them stacked;
+   - guides are a grid of them;
+   - even an empty state is one.
+
+   Offset shadows became a trend look, and they carry no meaning here.
+3. **The "Cubist clipped corner"** on cards: decoration with no purpose.
+4. **The same anatomy on every module:**
+   - a letter-spaced bilingual kicker (*DNEŠNÍ JÍZDA · TODAY'S RIDE*);
+   - a sentence;
+   - an arrow.
+
+   Repeated ten times, it reads as a template.
+5. **The green-yellow-red stripe** above every page title, at the top of the page
+   *and* above the footer. The line colours as decoration rather than meaning.
+6. **Pill shapes** for the active nav item and tags, next to square buttons:
+   no single shape logic.
+7. **Decorative tile thumbnails** (circles) on guide cards that say nothing.
+8. **The display face, Bricolage Grotesque, set very tight and condensed:** a
+   ubiquitous 2024–25 trend headline style.
+9. **Pastiche:**
+   - a "departure board" panel in mono yellow on black;
+   - "ink stamps";
+   - a risograph halftone and misregistration.
+
+   Costume, not design.
+10. **Repeated jokes:** "Like a tram stop at 3 a.m." on several different empty
+    and error screens, so the wit reads as generated.
+11. **No hierarchy:** every module has the same visual weight, so nothing says
+    "do this first".
+12. **Dashed boxes** for the unbuilt lines and empty states: a generic trope.
+
+**Worth keeping:**
+- the metro line diagram itself;
+- the line colours meaning lines and levels;
+- the numbered case colours in grammar tables;
+- Azeret Mono for tables and timetables;
+- the honest, wry voice, used once rather than everywhere.
+
+### 13.4 Two design directions to compare
+
+Both keep the line colours (green A, yellow B, red C), the metro-map structure,
+WCAG AA contrast and dark mode. Both drop:
+- cream paper, grain and offset shadows;
+- clipped corners and decorative stripes;
+- pills;
+- stamps as decoration (the unit-complete moment can keep one real stamp).
+
+**Direction 1 · Czech modernist print (yours)**
+- **Sources:** Devětsil and Teige's typography, 1960s–70s Czechoslovak film
+  posters, matchbox labels.
+- **Layout:**
+  - a white or very light neutral page;
+  - black type in a strong asymmetric grid;
+  - **large flat fields of line colour** (Line A's green as a whole band, not
+    accents);
+  - thick and thin rules instead of boxes;
+  - oversized numerals (stop numbers, lesson numbers);
+  - big type contrasts.
+- **Character:** expressive, poster-like, confident.
+- **Risk:** poster energy can turn busy, which is the opposite of
+  ADHD-friendly, so it needs discipline in learning screens.
+
+**Direction 2 · The wayfinding system (my alternative)**
+- **Sources:** the 1970s Prague metro signage system, with its strict panels,
+  pictograms and station names as the largest type, and today's city
+  wayfinding.
+- **The app as an information system:**
+  - a modular grid drawn from sign panels;
+  - colour **only** for line and level;
+  - a typographic hierarchy straight from signage (where you are, huge; what's
+    next, large; detail, small);
+  - pictograms where they carry meaning;
+  - lots of calm white space;
+  - almost no decoration at all.
+- **Why I lean this way:**
+  - It's hardest for generated design to fake, because it depends on system
+    and restraint rather than surface style.
+  - It's calmer for learners with attention difficulties.
+  - It fits a metro-based app naturally.
+  - Poster-style looks are also widely imitated now.
+
+**Possible blend:** Direction 2 for everyday screens, with Direction 1's poster
+treatment kept for a few moments: unit complete, guide covers, the exam hub
+header.
+
+**How you compare:** I build **home** and **a lesson screen (in the new method's
+flow)** in each direction, as static prototypes (not in the live app), and
+send screenshots at desktop and phone width. You choose or mix; then I write
+the new design system.
+
+### 13.5 Fonts
+
+**What I could verify** (30 Nov), on the foundry's own site where possible:
+
+| Face | Facts | Licence | Status |
+|---|---|---|---|
+| **Boxi** (Heavyweight, Prague) | Display face by **Jan Horčík, Giorgia Demi, Jan Charvát**; 2026; **11 styles** (R250–R990); 1,008 glyphs; **Czech supported**. **Its inspiration is Spanish shop signs (*rótulos*) patched with tape**, so its Czechness is the foundry and designers, not the letterforms. | Heavyweight prices **by company size (number of employees), not traffic**; for a one-person project, the smallest tier. The licence for Pražák is **Web** ("for use on websites via @font-face CSS in WOFF and WOFF2"). An installable web app is still a website; **App & Game** is only needed for an app-store version. **Trial:** "for evaluation purposes only. No commercial use." The **EULA is only shown at purchase**, so self-hosting and public-repo rules need confirming. | Verified on heavyweight-type.com/fonts/boxi and /information |
+| **Uni Grotesk** (Typotheque) | By **Peter Biľak with Nikola Djurek and Hrvoje Živčić**, 2016, based on Grafotechna's **Universal Grotesk (1951)**, the Czechoslovak geometric grotesque. Has a Condensed and a Display. | Typotheque's licensing **couldn't be read**: its site refuses automated access (403). | Facts from Typotheque's own article, via search; **licence unverified** |
+| **Metron** (Storm Type, Prague) | **Based on the original Prague metro lettering**; digitised by František Štorm and Marek Pistora (2004), credited also to Jiří Rathouský; expanded in 2014 to six weights with italics and small caps. | MyFonts lists styles from **$52** and a 12-style family at **$339** (licence types not checked). | From search results; **unverified at the foundry** |
+| **Displaay** (Prague) | Founded 2014 by Martin Vácha, co-led by Daniel Quisek (Azeret's co-designer). Retail sans-serifs include Haffer, Matter, Roobert, Saans, Gellix. | Licence page didn't load | Partly verified |
+| **Suitcase Type** (Prague) | One-person foundry of Tomáš Brousil since 2003 (e.g. Atyp) | Site behind a browser check | **Unverified** |
+| **Azeret Mono** (Displaay) | Free (OFL), Prague-made | Free | Keep |
+| **Mluvka** (current UI font) | Czech designer (Jiří Krblich), OFL, but it **began as a fork of Plus Jakarta Sans**: its shapes are Jakarta's | Free | Replace |
+
+**My view, honestly:**
+- **Boxi is a great headline face,** but deliberately irregular. For a learning
+  app, I'd use it **only for a few big moments**: station names, unit titles,
+  the wordmark. Not section headings.
+- **The strongest fit for this app is Metron:** it *is* the Prague metro's
+  lettering, which is exactly the wayfinding direction.
+- **Uni Grotesk** has real Czechoslovak roots and should read well at text
+  sizes.
+- **Displaay's text sans-serifs** are well made, but several (Roobert, Matter)
+  are widespread in tech branding. That's my opinion, but they'd risk the
+  generic look you want to lose.
+- **There's no strong free text sans with Czech roots.** The free fallback
+  should be chosen for readability and fit: **Jost** (OFL; geometric, in the
+  same 1930s spirit as Universal Grotesk; Czech support to be confirmed by our
+  font test).
+
+**Pairings to compare:**
+
+| | Display (big moments) | Headings and UI/body | Tables and labels |
+|---|---|---|---|
+| **P1 · yours** | Boxi | Uni Grotesk | Azeret Mono |
+| **P2 · metro** | Boxi | Metron | Azeret Mono |
+| **P3 · no Boxi** | Metron (bold) | Uni Grotesk | Azeret Mono |
+| **P4 · free** | Jost (heavy) | Jost | Azeret Mono |
+
+- **The /fonts comparison:** every pairing on real screens (home, a lesson, a
+  grammar table), with *Příliš žluťoučký kůň úpěl ďábelské ódy* and every Czech
+  letter at every weight.
+- **Trial files can't go into the public repo or onto the live site.** Both
+  would go beyond "evaluation only". So `/fonts` is a **development-only page**:
+  - the trial files live in a git-ignored folder;
+  - I send you **screenshots** of each pairing to choose from;
+  - with the files, you could also run it yourself.
+- **Fonts stay behind CSS variables** (`--font-display`, `--font-ui`,
+  `--font-mono`, `--font-read`), as now, so swapping is one change.
+- **Licences to buy before launch, if chosen:**
+  - **Boxi Web**, smallest company-size tier. Also ask whether the files may
+    be self-hosted from a public repository.
+  - **Uni Grotesk or Metron, web licence.** Terms to check with Typotheque or
+    Storm.
+- **Paid fonts and the public repo:** paid font files usually mustn't sit in a
+  public repository, even though browsers download them to display the site.
+  My proposal:
+  - keep them in a **private location** and fetch them during the deploy build
+    (a GitHub Actions secret);
+  - ask each foundry to confirm.
+
+### 13.6 Docs, accessibility, progress
+
+- **Rewrite PRAZAK_BRIEF.md §3 and DESIGN.md** for the chosen direction.
+  Remove the zine, risograph, offset-shadow, Cubist-corner, grain and stamp
+  guidance, and the old "anti-AI checklist", which became its own cliché. The
+  new rules are short and test-enforced where possible:
+  - no box shadows;
+  - corner radius 0;
+  - one primary button per screen;
+  - colour only for line, level or case.
+- **Accessibility stays as it is:**
+  - AA contrast, enforced by `contrast.test.ts` with the new palette;
+  - reduced motion;
+  - keyboard and screen readers;
+  - 44 px targets (`check:targets`);
+  - the font test (every Czech letter).
+- **Learner progress is untouched:** this is presentation and lesson flow. New
+  lesson steps add cards and attempts; nothing existing is removed.
+- **Easy to adjust when the learner feedback arrives:**
+  - all values in tokens (colour, type, spacing);
+  - layout variants behind one component;
+  - the method's numbers (gaps, the "solid" rule, stop length) in one config
+    file.
+
+### 13.7 Order and effort
+
+| Phase | What | Estimate |
+|---|---|---|
+| **1 · Prototypes (choose)** | 3 layout options; 2 design directions (home + lesson each); the /fonts page with 4 pairings (needs the trial files). **Screenshots to you, nothing deployed.** | about 4–5 days |
+| **2 · Design system** | Tokens, type, components (sections and rules instead of cards, square buttons), docs, tests | about 1 week |
+| **3 · Screens** | Home (the chosen layout), lessons, review, exam, grammar, guides, settings, in the new system | about 1.5 weeks |
+| **4 · Method** | *Krok za krokem* engine; focus mode; units 1–2 grammar points converted first, then 3–5 | about 2 weeks, plus native review of about 125 sentences |
+
+**About 5–6 weeks in all.** Phase 1 can absorb the learner's feedback before
+anything is final.
+
+### 13.8 Open questions
+
+1. **Method:** the adaptive fading sequence in §13.1, rather than
+   show-remove-repeat-the-same? (Recommended.)
+2. **Lesson explanations become an optional "Why?" reference** instead of the
+   first step. OK?
+3. **Focus mode:** on by default in lessons, or opt-in?
+4. **Exam timers stay** in mock exams (exam realism); lessons have none. OK?
+5. **Layout:** fine to prototype all three (A, B, C)?
+6. **Direction:** prototype both, or should I add the blend as a third?
+7. **Background:** plain white, or a very light cool neutral?
+8. **Fonts:**
+   - Can you get the **Uni Grotesk** and **Metron** trial files? Typotheque's
+     and Storm's sites may need an account. Boxi's trial is a public download.
+   - Is a dev-only /fonts page plus screenshots acceptable?
+   - What's your font budget?
+9. **Paid fonts in a public repo:** OK with the private-fetch approach, and
+   with me drafting the questions for the foundries?
+10. **Order:**
+    - Merge round 4 step 1 (the review kit, still on its branch) first?
+    - Pause round 4 step 2 (the new units) until the method exists?
+
+    I recommend yes to both.
