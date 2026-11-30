@@ -7,6 +7,7 @@ import { ensureProfile } from './db/profile';
 import { course } from './content';
 import { getTheme } from './lib/theme';
 import { registerServiceWorker } from './lib/sw';
+import { loadPosterTrial } from './lib/posterFont';
 import './index.css';
 
 function render() {
@@ -33,3 +34,6 @@ migrateLegacyDatabase()
 
 // Save the app for offline use (emergency cards must work without a signal).
 registerServiceWorker();
+
+// Development only: Boxi trial for the poster headers, if present locally.
+void loadPosterTrial();

@@ -124,6 +124,15 @@
     letter-spacing: -0.02em;
   }
   h3 { font-variation-settings: "opsz" 24, "wdth" 92; line-height: 1.15; letter-spacing: -0.01em; }
+  /* Poster headers (round 5): big, bold, characterful. See --font-poster. */
+  .poster {
+    font-family: var(--font-poster);
+    font-weight: var(--poster-weight);
+    font-variation-settings: var(--poster-variation);
+    letter-spacing: var(--poster-tracking);
+    line-height: 0.95;
+  }
+
   /* Czech is marked lang="cs" for screen readers and hyphenation; it is set in
      the UI face, in full ink (docs/DESIGN.md, decision D10). */
   :lang(cs) { hyphens: manual; }

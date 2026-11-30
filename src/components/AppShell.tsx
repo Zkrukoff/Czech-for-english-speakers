@@ -42,7 +42,7 @@ export function AppShell({ error = false }: { error?: boolean }) {
       </a>
       <header className="sticky top-0 z-10 border-b-2 border-ink bg-paper">
         <MetroLineStripe className="h-1" />
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 pt-3 md:flex-row md:items-center md:justify-between md:gap-6 md:py-3">
+        <div className="mx-auto flex max-w-5xl xl:max-w-7xl flex-col gap-2 px-4 pt-3 md:flex-row md:items-center md:justify-between md:gap-6 md:py-3">
           <Wordmark />
           <nav aria-label="Main" className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
             <ul className="flex gap-1 pb-2 md:pb-0">
@@ -70,13 +70,13 @@ export function AppShell({ error = false }: { error?: boolean }) {
           </nav>
         </div>
       </header>
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 md:py-14">
+      <main id="main" className="mx-auto w-full max-w-5xl xl:max-w-7xl flex-1 px-4 py-10 md:py-14">
         {contentErrors.length > 0 ? <ContentErrorScreen errors={contentErrors} /> : error ? <RouteError /> : <Outlet />}
       </main>
       <UpdateNotice />
       <footer className="mt-16">
         <MetroLineStripe className="h-1" />
-        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-5xl xl:max-w-7xl flex-col gap-2 px-4 py-8 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
           <span className="flex items-center gap-2">
             <MarkKubismus className="h-5 w-5" />
             <span><span lang="cs" className="font-semibold text-ink-2">Pražák</span>: Czech for people who actually live here.</span>

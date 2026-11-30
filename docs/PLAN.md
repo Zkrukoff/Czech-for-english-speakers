@@ -2127,3 +2127,38 @@ anything is final.
 1. A layout: A, B or C.
 2. A direction: 1, 2, or the blend.
 3. For the font choice: the Metron and Uni Grotesk trial files (drop them in `prototypes/local-fonts/`, or send them to me), or choose between Boxi + Jost and all-Jost now.
+
+### 13.10 Your choice (1 Dec 2026): keep the look, change the layout
+
+- **Rejected: both redesign directions.** The app keeps its current colourful
+  look:
+  - the station tiles;
+  - the original logo;
+  - the colours, cards and character.
+
+  §13.3–13.4 (the audit and the two directions) **no longer apply**, and the
+  brief and DESIGN.md are not rewritten.
+- **Layout C** (the line as the spine) is built in the real app, in the
+  current look.
+- **Direction 1's bold Boxi headers** are kept for station names and big
+  section numbers. Boxi is still a trial, so the live site keeps Bricolage
+  Grotesque until a Boxi **Web** licence is bought and the files are fetched
+  privately at build. The switch is one variable, `--font-display-poster`.
+- **Unchanged and still approved:**
+  - the learning method (§13.1);
+  - focus mode;
+  - the font licensing notes.
+- **Built (1 Dec 2026), on `round-5`:**
+  - **Desktop home at 1,280 px and up:** the line down the left, with the next
+    stop open at your station, and numbered sections (01 Now, 02 Today in
+    Prague, 03 More) on the right.
+  - **The page is wider** from 1,280 px (1,280 px max, was 1,024), so the nav
+    fits on one line.
+  - **Below 1,280 px nothing changed:** phones and tablets keep today's
+    layout. At 1,024 px, layout C's right-hand columns were too narrow, so it
+    starts at 1,280.
+  - **Poster headers:** page titles, "Linka A", the next-stop station name and
+    the section numbers. In development they use the local Boxi trial; the
+    live build uses today's bold Bricolage (no trial font in the build:
+    checked).
+  - **Everything else is unchanged:** cards, tiles, colours and the logo.

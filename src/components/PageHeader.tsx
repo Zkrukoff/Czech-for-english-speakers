@@ -9,7 +9,7 @@ export function PageHeader({ title, subtitle, eyebrow, cs, children }: { title: 
     <div className="mb-10 animate-rise">
       <div className="metro-stripe mb-4" aria-hidden />
       {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
-      <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">{title}</h1>
+      <h1 className="poster text-4xl text-ink sm:text-5xl">{title}</h1>
       {cs && (
         <p lang="cs" className="mt-1 font-display text-2xl font-bold tracking-tight text-ink-3 sm:text-3xl">
           {cs}
