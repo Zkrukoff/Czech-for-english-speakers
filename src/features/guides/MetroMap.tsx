@@ -1,5 +1,6 @@
 import { LineBadge, type LineId } from '@/components/ui';
 import { useMemo, useState } from 'react';
+import { useMagnetic } from '@/lib/useMagnetic';
 import type { MetroData } from '@/content/loader';
 import { SpeakButton } from '@/components/SpeakButton';
 
@@ -67,6 +68,7 @@ const LINE_TEXT: Record<string, string> = { A: 'var(--line-a-deep)', B: 'var(--i
 
 export function MetroMap({ metro }: { metro: MetroData }) {
   const [selected, setSelected] = useState<string>('Můstek');
+  const magnet = useMagnetic({ max: 5 });
 
   const linesAt = useMemo(() => {
     const m = new Map<string, ('A' | 'B' | 'C')[]>();
@@ -84,6 +86,7 @@ export function MetroMap({ metro }: { metro: MetroData }) {
       <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
         <div className="card overflow-x-auto p-2">
           <svg
+            {...magnet}
             viewBox="0 30 1270 940"
             className="h-auto w-full min-w-[720px]"
             role="group"
@@ -140,6 +143,7 @@ export function MetroMap({ metro }: { metro: MetroData }) {
                       setSelected(name);
                     }
                   }}
+                  data-magnet-zone
                   className="group cursor-pointer outline-none"
                 >
                   <circle cx={x} cy={y} r={18} fill="transparent" />
@@ -149,7 +153,8 @@ export function MetroMap({ metro }: { metro: MetroData }) {
                     cx={x}
                     cy={y}
                     r={transfer ? 10 : 6.5}
-                    className={`transition-all ${isSel ? 'fill-ink stroke-ink' : 'fill-surface stroke-ink group-hover:fill-paper-3 group-focus-visible:fill-vltava-tint'}`}
+                    data-magnet
+                    className={`transition-all duration-200 ease-out ${isSel ? 'fill-ink stroke-ink' : 'fill-surface stroke-ink group-hover:fill-paper-3 group-focus-visible:fill-vltava-tint'}`}
                     strokeWidth={transfer ? 4 : 3}
                   />
                   <text

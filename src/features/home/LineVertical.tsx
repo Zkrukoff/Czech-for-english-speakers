@@ -4,6 +4,7 @@ import type { Line, Stop } from '@/content/loader';
 import { LineBadge } from '@/components/ui';
 import { IconPin } from '@/components/icons';
 import { stationPath } from '@/lib/paths';
+import { useMagnetic } from '@/lib/useMagnetic';
 import { stopSummary } from '@/features/line/stopSummary';
 import type { StopState } from './LineStrip';
 
@@ -18,6 +19,7 @@ const LINE_BG = { A: 'bg-line-a', B: 'bg-line-b', C: 'bg-line-c' } as const;
  */
 export function LineVertical({ line, stateOf, homeKey, atCurrent, initialCount = 6 }: { line: Line; stateOf: (s: Stop) => StopState; homeKey?: string; atCurrent?: ReactNode; initialCount?: number }) {
   const [all, setAll] = useState(false);
+  const magnet = useMagnetic();
   const here = Math.max(0, line.stops.findIndex((s) => stateOf(s) === 'current'));
   const from = all ? 0 : Math.max(0, here - 1);
   const to = all ? line.stops.length : Math.min(line.stops.length, from + initialCount);
@@ -26,7 +28,7 @@ export function LineVertical({ line, stateOf, homeKey, atCurrent, initialCount =
   return (
     <div>
       {from > 0 && <p className="mb-1 pl-[3.25rem] text-xs text-ink-3">↑ {from} earlier {from === 1 ? 'station' : 'stations'}</p>}
-      <ol className="relative" aria-label={`Linka ${line.id}, stations ${from + 1} to ${to} of ${line.stops.length}`}>
+      <ol {...magnet} className="relative" aria-label={`Linka ${line.id}, stations ${from + 1} to ${to} of ${line.stops.length}`}>
         <span aria-hidden className={`absolute bottom-6 left-[1.3rem] top-6 w-2 ${LINE_BG[line.id]}`} />
         {shown.map((stop) => {
           const state = stateOf(stop);
@@ -37,11 +39,13 @@ export function LineVertical({ line, stateOf, homeKey, atCurrent, initialCount =
               <Link
                 to={stationPath(stop)}
                 aria-current={state === 'current' ? 'location' : undefined}
+                data-magnet-zone
                 className="group relative flex min-h-14 items-center gap-3 py-1.5"
               >
                 <span
                   aria-hidden
-                  className={`relative z-[1] flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[3px] border-ink ${stop.kind === 'milestone' ? 'ring-2 ring-ink ring-offset-2 ring-offset-paper' : ''} ${
+                  data-magnet
+                  className={`relative z-[1] flex h-11 w-11 transition-[translate,scale] duration-200 ease-out group-hover:scale-105 shrink-0 items-center justify-center rounded-full border-[3px] border-ink ${stop.kind === 'milestone' ? 'ring-2 ring-ink ring-offset-2 ring-offset-paper' : ''} ${
                     state === 'done' ? 'bg-ink' : state === 'current' ? 'bg-line-b' : state === 'vyluka' ? 'border-dashed bg-paper' : 'bg-surface'
                   }`}
                 >

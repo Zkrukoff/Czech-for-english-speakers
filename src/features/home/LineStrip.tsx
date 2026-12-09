@@ -4,6 +4,7 @@ import type { Line, Stop } from '@/content/loader';
 import { LineBadge } from '@/components/ui';
 import { IconPin } from '@/components/icons';
 import { stationPath } from '@/lib/paths';
+import { useMagnetic } from '@/lib/useMagnetic';
 import { stopSummary } from '@/features/line/stopSummary';
 
 const LINE_BG = { A: 'bg-line-a', B: 'bg-line-b', C: 'bg-line-c' } as const;
@@ -26,6 +27,7 @@ interface Props {
  */
 export function LineStrip({ line, stateOf, homeKey, compact = false }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
+  const magnet = useMagnetic();
   const current = useRef<HTMLLIElement>(null);
   useEffect(() => {
     const s = scroller.current;
@@ -39,6 +41,7 @@ export function LineStrip({ line, stateOf, homeKey, compact = false }: Props) {
     <div className="relative">
       <div ref={scroller} className="min-w-0 overflow-x-auto pb-2" tabIndex={-1}>
         <ol
+          {...magnet}
           className={`relative flex ${compact ? 'h-28' : 'h-44'} items-end`}
           style={{ width: line.stops.length * step + (compact ? 120 : 170), paddingLeft: 16 }}
           aria-label={`Linka ${line.id}: ${line.stops.length} stations`}
@@ -55,6 +58,7 @@ export function LineStrip({ line, stateOf, homeKey, compact = false }: Props) {
                 <Link
                   to={stationPath(stop)}
                   aria-current={state === 'current' ? 'location' : undefined}
+                  data-magnet-zone
                   className="group absolute bottom-0 left-0 flex min-h-11 w-full flex-col items-center justify-end"
                 >
                   <span className="sr-only">{label}</span>
@@ -71,9 +75,10 @@ export function LineStrip({ line, stateOf, homeKey, compact = false }: Props) {
                   </span>
                   <span
                     aria-hidden
+                    data-magnet
                     className={`relative z-[1] ${compact ? 'mb-3 h-6 w-6' : 'mb-5 h-9 w-9'} rounded-full border-ink ${milestone ? 'border-[5px] ring-2 ring-ink ring-offset-2 ring-offset-paper' : 'border-[3px]'} ${
                       state === 'done' ? 'bg-ink' : state === 'current' ? 'bg-line-b' : state === 'vyluka' ? 'border-dashed bg-paper' : 'bg-surface'
-                    } flex items-center justify-center transition-transform group-hover:scale-110`}
+                    } flex items-center justify-center transition-[translate,scale] duration-200 ease-out group-hover:scale-110`}
                   >
                     {state === 'current' && !compact && <IconPin size={18} className="text-on-fill-dark" />}
                   </span>
