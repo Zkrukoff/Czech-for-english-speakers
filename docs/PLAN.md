@@ -2162,3 +2162,252 @@ anything is final.
     live build uses today's bold Bricolage (no trial font in the build:
     checked).
   - **Everything else is unchanged:** cards, tiles, colours and the logo.
+
+## 14. Round 6: character, interactivity, sound, voice and a cooking section (proposal, 9 Dec 2026)
+
+**Your brief:**
+- Benzin as the display font;
+- a new three-line metro logo;
+- magnetic metro stops;
+- a Czech cooking section with drink pairings;
+- flashcard sets that gate the next lesson;
+- tap, drag, match and swipe instead of typing;
+- sound;
+- a warmer Czech voice.
+
+Plan first; no code until you approve.
+
+### 14.1 What's there now (read 9 Dec)
+
+- **Stack:** React 19, TypeScript, Vite, Tailwind v4 through design tokens (`src/styles/tokens.css`), Dexie (IndexedDB, schema v4), FSRS spaced review. It's a PWA that works offline, deployed to GitHub Pages from `main`.
+- **The look on the live site** (after your choice on 1 Dec):
+  - cream paper with grain;
+  - bordered cards with offset shadows;
+  - station tiles;
+  - the colourful Pražák wordmark with the red háček;
+  - line colours as tokens;
+  - bold poster headers through `--font-poster`.
+- **Fonts:**
+  - Bricolage Grotesque (display);
+  - Mluvka (UI and body; it began as a fork of Plus Jakarta Sans, one of the faces you want gone);
+  - Azeret Mono (labels and tables);
+  - Yrsa (long reading).
+
+  All self-hosted, behind CSS variables, with a test that checks every Czech letter.
+- **Content is JSON and Markdown under `content/`,** validated by zod:
+  - **Line A:** 5 units, 18 lessons. Each lesson has four steps: explanation, vocabulary, dialogue and practice.
+  - **Elsewhere:** 1,656 deck words, 48 phrases, guides, holidays, the exam track, *Overheard*, the alphabet.
+- **Practice runs on one engine** (`ExerciseRunner`) with 15 exercise types:
+  - **46% of Line A's practice is typed** (111 of 241 items: translate, fill the ending, conjugate, complete the dialogue);
+  - the rest is multiple choice, choosing a case or aspect, reading, and tap-to-build sentences (34 items).
+- **Progress (IndexedDB, in the browser):** answers, review cards, lesson and goal progress, the ticket, stamps, saved words, exam results. **No lesson is locked:** any lesson can be opened at any time.
+- **Metro stops:**
+  - `LineStrip` (horizontal, tablets);
+  - `LineVertical` (phones, and the desktop home's left column);
+  - the transport guide's `MetroMap`.
+- **Audio:**
+  - the browser's own Czech voice, labelled "computer voice";
+  - a pipeline for real recordings (`npm run audio:script` / `audio:import`, 567 clips scripted, none recorded yet);
+  - no sound effects at all.
+- **Already approved and not yet built:** the round 5 lesson method (§13.1): one idea per screen, fading support, focus mode. **I'd fold it into this round** rather than build two lesson systems.
+
+### 14.2 Typography: Benzin (blocked, needs you)
+
+- **What I could verify:** Benzin is by **Supremat** (Roman Postovoy), sold on MyFonts since 2020: a **wide geometric sans in 5 weights**, cheap (individual styles listed from about US$14, the family about US$16). It's also on Creative Fabrica's subscription.
+- **What I couldn't verify:**
+  - **Czech support.** MyFonts blocks automated checks, and nothing I found confirms ř, ů, ě, ď, ť and ň. **This is make-or-break for a Czech course**, and our font test will check it the moment the files arrive.
+  - **The licence terms.** You'll need a **web** (webfont) licence, not just desktop.
+- **Paid fonts and our public repo:** foundry licences usually forbid putting font files in a public repository (Storm's explicitly does). As with Boxi, the files would sit in a private location and be fetched during the deploy build.
+- **Per your instruction, I'm stopping here on Benzin:** how do you want to source it (§14.9, Q1)? I won't substitute another font.
+- **Body font** (not one of the AI-common faces), my recommendation and two alternatives:
+
+  | Option | Why | Licence |
+  |---|---|---|
+  | **Atkinson Hyperlegible Next** (recommended) | Designed for legibility (Braille Institute): distinct letter shapes (no I/l/1 confusion), and a calm, slightly narrow humanist grotesque that contrasts well with a wide display face like Benzin. Good for learners reading unfamiliar words. | Free (OFL) |
+  | **Jost** | Geometric, echoes Benzin's construction; already tested for Czech in our prototypes | Free (OFL) |
+  | **Uni Grotesk** (Typotheque) | Czechoslovak roots (Grafotechna's Universal Grotesk, 1951) | Paid; trial not obtainable automatically |
+
+  Czech coverage of the chosen face will be checked by the font test before anything ships. **Mluvka is dropped** (a Jakarta fork). **Azeret Mono stays** for tables and labels.
+
+### 14.3 The logo
+
+- **Concept:**
+  - the three lines drawn as thick strokes that cross the way they really do in Prague, forming the city-centre triangle:
+    - A meets B at Můstek;
+    - A meets C at Muzeum;
+    - B meets C at Florenc;
+  - white interchange rings at the three crossings;
+  - the **Pražák** wordmark in Benzin beside it.
+- **I'd keep the red háček over the ž** from the current logo (you said you liked the old logo); here it takes Line C's red.
+- **Versions:**
+  - full (mark and wordmark);
+  - mark only (favicon, app icon, 16–512 px, simplified at small sizes);
+  - one-colour (for dark mode and print).
+- **The colours:** I found **no published official values** (the 2026 PID "Legible Prague" manual isn't public). The app's current line colours are close approximations from the original brief. If you have the official values, I'll use them; otherwise these stay (Q8).
+
+### 14.4 Magnetic metro stops
+
+- **Where:**
+  - the station dots on the home's vertical line;
+  - the horizontal strip;
+  - the transport guide's metro map.
+- **How:**
+  - within about 60 px of a stop, it eases up to about 6 px towards the pointer;
+  - when the pointer leaves, it springs back (CSS transition with a slight overshoot);
+  - Pointer Events and transforms only, no library.
+- **Safeguards:**
+  - only on devices with a real hover pointer (`(hover: hover) and (pointer: fine)`), so phones and touch screens don't jitter;
+  - **off entirely under `prefers-reduced-motion`;**
+  - the station labels and focus rings don't move, so text stays readable and keyboard focus stays put;
+  - the hit area doesn't shrink.
+
+### 14.5 Cooking: *Vaříme česky* (new section)
+
+- **Eight traditional dishes,** each a page in the site's current style. A suggested list:
+  - *svíčková na smetaně* (beef in cream sauce);
+  - *guláš* (goulash);
+  - *bramboráky* (potato pancakes);
+  - *kulajda* (dill and mushroom soup);
+  - *česnečka* (garlic soup);
+  - *smažený sýr* (fried cheese, with tartar sauce);
+  - *ovocné knedlíky* (fruit dumplings);
+  - *vánočka* (Christmas bread).
+- **Each recipe has:**
+  - **Ingredients** in Czech and English, with quantities.
+  - **Numbered steps,** short, one action each, with a big step number. Each step's **Czech verb is highlighted** (*nakrájejte* "chop", *osmahněte* "fry lightly") with its meaning. So the section **teaches the imperative while you cook.**
+  - **A drink pairing with a one-line reason** (e.g. a Czech pale lager with guláš: its bitterness and fizz cut through the rich sauce). **Every pairing also has a non-alcoholic option** (e.g. Kofola, elderflower lemonade), because not everyone drinks, and that's my pushback on alcohol-only pairings.
+  - **A short flashcard set** of the dish's words, in the same system as lessons.
+- **Accuracy:**
+  - recipes are written from standard traditional versions;
+  - quantities and temperatures are checked for internal consistency;
+  - all the Czech goes into native review, like everything else.
+
+### 14.6 The learning system
+
+- **Context stays:** grammar and vocabulary explanations remain, but per §13.1 they're broken into one idea per screen, with the full explanation one tap away.
+- **End-of-lesson flashcard set**, about 8–12 cards: the lesson's words and its key pattern:
+  - **Each card is checked objectively** (you pick, hear or build the answer), not "did you know it?", because a self-rated card can't honestly be "100%".
+  - **A wrong card goes to the back of the deck** and returns until you get it right.
+  - **The set is complete at 100%:** every card answered correctly. **That unlocks the next lesson.**
+- **New interactions** (keyboard and screen-reader equivalents for every gesture):
+
+  | Interaction | Used for | Without a mouse or touch |
+  |---|---|---|
+  | **Tap to select** (exists) | meanings, cases, aspect, listening | Tab or arrow keys, then Enter |
+  | **Drag to order words** (tiles exist as tap-to-build) | word order, building sentences | arrow keys move a tile; tapping still works |
+  | **Matching pairs** (new) | word ↔ meaning, singular ↔ plural, verb ↔ partner | select one, then its pair |
+  | **Swipe flashcards** (new) | the end-of-lesson set | two big buttons and ←/→ do the same as a swipe |
+  | **Listen and choose** (exists) | listening | — |
+  | **Ending tiles** (new) | Czech endings: *káv_ → [u] [a] [ou]* | tap or keyboard |
+  | **Typing** | kept as "Type it instead" on any item that has it | — |
+
+- **Animation and reward,** metro-themed and respecting reduced motion:
+  - cards flip;
+  - a stops bar fills as you go;
+  - right answers get a quick stamp;
+  - **when a set unlocks the next lesson, a train runs along the line to the next station**, which lights up.
+
+### 14.7 Sound
+
+- **Engine:**
+  - the Web Audio API, with small OGG and MP3 files in `public/sounds/`;
+  - a sound bank (`sounds.json`) mapping each event to a file, so **swapping a sound means swapping one file;**
+  - **no new dependency.**
+- **Events:**
+  - a button click;
+  - right;
+  - not quite;
+  - a card flip;
+  - a set complete;
+  - a lesson complete (distinct and more celebratory);
+  - a station unlocked.
+- **Controls:**
+  - mute and volume in Settings, with a quick mute button in the header;
+  - remembered on the device.
+  - **Nothing plays before your first tap or keypress** (browsers block it anyway, and we won't try).
+- **Farflung:** I can't find it as a sound reference. Please send a link, the reference files, or a description: material (wood, glass, plastic, synth), length, bright or soft (Q2). Until then I'll make clearly marked placeholder sounds.
+
+### 14.8 The voice for listening
+
+Prices are from the providers' own pages (checked 9 Dec). Pražák's core spoken content (dialogues, vocabulary, *Overheard*, phrases) is **about 10,000 characters**, perhaps 25,000 with the exam listening.
+
+| Option | Quality | Cost for Pražák | Setup | Trade-offs |
+|---|---|---|---|---|
+| **Google Cloud TTS, Chirp 3 HD** (recommended) | Google's newest neural voices; **30 Czech voices** (`cs-CZ-Chirp3-HD-*`) | **First 1M characters a month free,** then US$30 per million. Generating everything once is **free** | A Google Cloud account **with billing enabled** and an API key (kept on the build machine, never in the app) | Still synthetic. Very natural, but not native, and pronunciation of names and rare words needs spot-checks |
+| **Azure Neural TTS** | **2 Czech voices** (Antonín, Vlasta) | Free tier 0.5M characters a month | Azure account and key | Only two voices to choose from |
+| **ElevenLabs** | Very expressive; Czech supported | Free 10k characters a month, then from US$5 a month | Account; check commercial terms for the plan | Subscription; quality of Czech stress and vowel length varies |
+| **Native recordings** (pipeline ready) | The real thing | Your time, or paying voice actors | Already built: scripts, import, consent | Slow; 567 clips |
+| Browser voice (today) | Robotic, varies by device | Free | None | What you want to replace |
+
+- **My recommendation:**
+  - **generate every line once with Chirp 3 HD at build time,** as audio files through the existing recording pipeline: free at our size, works offline, sounds the same on every device, no key in the app;
+  - **then replace clips with native recordings** as they arrive.
+- **I can't hear audio,** so I'd generate about six sample sentences in four to six Czech voices for you to pick from.
+- **Honest labelling:** synthetic speech keeps a small "AI voice" label. Passing it off as a native speaker would mislead learners.
+- **Terms to confirm before generating:** that the provider's terms allow storing and publishing the generated audio in an app (I'll check this before the build).
+
+### 14.9 Pushback
+
+1. **A sound on every click:**
+   - Constant click sounds tire people quickly, clash with screen readers, and are a problem on the tram, where many of our learners practise.
+   - **My recommendation:** sounds for *meaningful* moments on by default (right, wrong, flip, completion), and **general button clicks as a separate switch, off by default** (on if you insist).
+   - A mute is always one tap away.
+2. **The strict 100% gate:**
+   - I'll build it as you ask: wrong cards return until right, so finishing *is* getting 100%.
+   - **Three safeguards:**
+     - lessons you've already completed stay unlocked, so **no existing progress is ever locked away;**
+     - experienced learners can **"test out"** of a lesson by passing its set without doing the lesson;
+     - the gate only guards the *next lesson*: review, grammar, guides, cooking and the exam stay open.
+   - Without the test-out, a returning learner who knows A1 faces 18 forced lessons, a common reason people quit.
+3. **Replacing typing:**
+   - Recognition (tapping the right answer) feels like progress faster than it builds it.
+   - Producing the answer (recall) is what makes words stick: the testing and generation effects, which is strong evidence.
+   - Czech endings especially need producing.
+   - **So the default is tap and drag, but with *ending tiles* that make you build the form**, not just recognise it, and typing remains one tap away.
+   - I'd keep typing as the **last step for a few key items** in each lesson (the "no help" step of §13.1). Say if you'd rather it be fully optional.
+4. **Swipe:** a swipe is invisible to keyboard and screen-reader users, so every swipe has buttons and arrow keys too.
+5. **More animation:** all of it respects reduced motion, and nothing flashes. The earlier ADHD-friendly goals (one clear next step, calm screens) still hold.
+6. **"Too minimal":** the live site already has your colourful look back (cards, tiles, colours, logo). I'll add character in the details: Benzin headlines, the logo, sounds, the train animation, the magnetic stops. **No return to a sparse layout,** and none of the AI tropes you listed.
+
+### 14.10 Data, dependencies, accessibility
+
+- **Progress stays intact.** One additive database change: a table of completed flashcard sets. **Lessons you've completed count as unlocked.** Backups include the new table.
+- **No new heavy dependencies:**
+  - drag and drop, swipe and the magnetic effect with Pointer Events;
+  - animation with CSS and the Web Animations API;
+  - sound with Web Audio.
+
+  I'll ask before adding anything.
+- **Paid services, only with your approval:** Benzin (purchase), Google Cloud (free tier, but it needs billing enabled).
+- **Responsive and keyboard accessible throughout,** with the existing checks:
+  - 44 px targets;
+  - WCAG AA contrast;
+  - reduced motion;
+  - offline.
+
+### 14.11 Stages (each tested before the next)
+
+| Stage | What | Depends on | Estimate |
+|---|---|---|---|
+| 1 | Sound engine, sound bank, mute and volume, placeholder sounds | — | 2–3 days |
+| 2 | New interactions (ending tiles, drag ordering, matching, swipe cards), flashcard sets, the 100% gate, unlock train, test-out, folding in §13.1 | — | 2–3 weeks |
+| 3 | Magnetic stops | — | 1–2 days |
+| 4 | Benzin, the body font, the new logo | **Benzin files** (Q1) | 3–4 days |
+| 5 | Cooking section: 8 recipes, pairings, flashcard sets | Native review afterwards | 1–1.5 weeks |
+| 6 | The new voice: samples, your pick, generate all clips | **Your approval and an API key** (Q6) | 2–3 days |
+
+### 14.12 Questions for you
+
+1. **Benzin:**
+   - How will you get it: buy it on MyFonts (web licence), or another source?
+   - Can you confirm it has Czech letters (Ř ř Ů ů Ě ě Ď ď Ť ť Ň ň)?
+2. **Farflung:** a link, sample files or a description of the click character you want.
+3. **Clicks:** meaningful sounds on by default and general clicks off by default, or every click?
+4. **The gate:** OK to add "test out", and to keep completed lessons unlocked?
+5. **Typing:** keep it as the final step for a few key items per lesson, or fully optional?
+6. **Voice:** approve Google Chirp 3 HD (free at our size, but it needs a Google Cloud account with billing enabled)? Then I'll ask for the API key through the secure form.
+7. **Drinks:** OK to give every alcoholic pairing a non-alcoholic alternative?
+8. **Logo and colours:**
+   - keep the red háček?
+   - do you have official line colour values, or keep today's?
+9. **Order:** start with stages 1–3 (no blockers) while Benzin and the voice are sorted out?
