@@ -10,6 +10,7 @@ import { updateSettings, useSettings } from '@/db/settings';
 import { exportData, importData, resetProgress } from '@/db/backup';
 import { czechVoices, speech } from '@/lib/audio/speech';
 import { getTheme, setTheme, type ThemeChoice } from '@/lib/theme';
+import { prefsFromSettings, sound } from '@/lib/sound/sound';
 
 function useCzechVoices(): SpeechSynthesisVoice[] {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() => czechVoices());
@@ -118,6 +119,17 @@ export function SettingsPage() {
               Test: <span lang="cs">"Dobrý den, jak se máte?"</span>
             </button>
           )}
+          <div className="space-y-4 border-t-2 border-rule pt-4">
+            <h3 className="font-semibold">Sound effects <span lang="cs" className="font-normal text-ink-3">· zvuky</span></h3>
+            {toggle('Sound effects on', 'zvuky zapnuté', 'A chime for a right answer, a soft tone for a wrong one, and a fanfare when a set or lesson is done. Nothing plays until you tap or press a key.', s.soundMuted !== true, (v) => updateSettings({ soundMuted: !v }))}
+            {toggle('Click on every button', 'cvaknutí', 'A small tick each time you press a button or link. Off by default.', prefsFromSettings(s).clickSounds, (v) => updateSettings({ clickSounds: v }))}
+            <label className="block">
+              <span className="font-semibold">Volume: <span className="font-mono">{Math.round(prefsFromSettings(s).volume * 100)}%</span></span>
+              <input type="range" min={0} max={1} step={0.05} value={prefsFromSettings(s).volume} disabled={s.soundMuted === true} onChange={(e) => updateSettings({ soundVolume: Number(e.target.value) })} className="h-11 mt-2 block w-full accent-ink disabled:opacity-40" />
+            </label>
+            <button type="button" data-sound="none" disabled={s.soundMuted === true} onClick={() => { void sound.unlock().then(() => sound.play('right')); }} className="btn btn-secondary">Test the sound</button>
+            <p className="text-xs text-ink-3">These are placeholder sounds for now; the finished set is on its way.</p>
+          </div>
         </section>
 
         <section aria-labelledby="s-ride" className="space-y-3">

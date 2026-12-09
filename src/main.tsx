@@ -8,6 +8,7 @@ import { course } from './content';
 import { getTheme } from './lib/theme';
 import { registerServiceWorker } from './lib/sw';
 import { loadPosterTrial } from './lib/posterFont';
+import { installSound } from './lib/sound/sound';
 import './index.css';
 
 function render() {
@@ -31,6 +32,9 @@ migrateLegacyDatabase()
   .then(() => ensureProfile(course.units.map((u) => ({ id: u.id, goalIds: u.canDo.map((g) => g.id) }))))
   .catch((e: unknown) => console.error('Could not set up the learner profile:', e))
   .finally(render);
+
+// Sound effects: audio unlocks on the first tap or key press, never before.
+installSound();
 
 // Save the app for offline use (emergency cards must work without a signal).
 registerServiceWorker();

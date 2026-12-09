@@ -136,6 +136,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             fromBefore={practice.fromBefore}
             context="lesson"
             retryMissed
+            finishSound="lesson-complete"
             onAnswer={onAnswer}
             onFinish={async (o) => {
               await completeLesson(lesson.id);

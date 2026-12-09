@@ -1,3 +1,4 @@
+import { sound, type SoundEvent } from '@/lib/sound/sound';
 import { useEffect, useRef, useState } from 'react';
 import { Card } from '@/components/ui';
 import { RideProgress } from './RideProgress';
@@ -38,6 +39,8 @@ interface Props {
   route?: string[];
   /** Ids of items mixed in from earlier lessons (interleaving), marked as such. */
   fromBefore?: Set<string>;
+  /** Played when the last exercise is done; null for none. */
+  finishSound?: SoundEvent | null;
 }
 
 interface QueueItem {
@@ -45,7 +48,7 @@ interface QueueItem {
   firstTry: boolean;
 }
 
-export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFinish, itemKeyOf, route, fromBefore }: Props) {
+export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFinish, itemKeyOf, route, fromBefore, finishSound = 'set-complete' }: Props) {
   const settings = useSettings();
   const [queue, setQueue] = useState<QueueItem[]>(() => exercises.map((exercise) => ({ exercise, firstTry: true })));
   const [index, setIndex] = useState(0);
@@ -68,6 +71,7 @@ export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFi
     const r = checkAnswer(exercise, value, { strictDiacritics: settings.strictDiacritics });
     setAnswer(value);
     setResult(r);
+    sound.play(r.accepted ? 'right' : 'wrong');
     const outcome: ExerciseOutcome = { exercise, answer: value, result: r, firstTry: item!.firstTry };
     setOutcomes((o) => [...o, outcome]);
     if (retryMissed && item!.firstTry && !r.accepted) {
@@ -79,6 +83,7 @@ export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFi
 
   function next() {
     if (index + 1 >= queue.length) {
+      if (finishSound) sound.play(finishSound);
       onFinish(outcomes);
       return;
     }

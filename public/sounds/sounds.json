@@ -1,0 +1,12 @@
+{
+  "$comment": "Pražák's sound bank. Each event names a file in public/sounds/. To swap a sound, drop in a new file (mp3, m4a, ogg or wav) and change its 'file' here; set 'placeholder' to false. Placeholders are made by scripts/make-placeholder-sounds.py. 'kind' decides which switch controls it: 'click' sounds follow the 'Click sounds' setting (off by default); 'feedback' sounds play unless sound is muted.",
+  "events": {
+    "click": { "file": "click.mp3", "kind": "click", "gain": 0.5, "placeholder": true },
+    "right": { "file": "right.mp3", "kind": "feedback", "gain": 0.7, "placeholder": true },
+    "wrong": { "file": "wrong.mp3", "kind": "feedback", "gain": 0.6, "placeholder": true },
+    "flip": { "file": "flip.mp3", "kind": "feedback", "gain": 0.5, "placeholder": true },
+    "set-complete": { "file": "set-complete.mp3", "kind": "feedback", "gain": 0.8, "placeholder": true },
+    "lesson-complete": { "file": "lesson-complete.mp3", "kind": "feedback", "gain": 0.8, "placeholder": true },
+    "unlock": { "file": "unlock.mp3", "kind": "feedback", "gain": 0.8, "placeholder": true }
+  }
+}

@@ -8,6 +8,7 @@ import { ContentErrorScreen } from './ContentErrorScreen';
 import { useDueSummary } from '@/db/useDue';
 import { MetroLineStripe } from './brand/Metro';
 import { MarkKubismus, WordmarkKubismus } from './brand/Wordmarks';
+import { SoundToggle, useSoundPrefs } from './SoundToggle';
 
 /** English labels for easy navigation; each page shows its Czech name under the title (and in the tooltip here). */
 const NAV: { to: string; label: string; cs: string; end?: boolean; also?: string[] }[] = [
@@ -35,6 +36,7 @@ export function AppShell({ error = false }: { error?: boolean }) {
   useHashScroll();
   const { pathname } = useLocation();
   const due = useDueSummary();
+  useSoundPrefs();
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded focus:bg-surface focus:px-3 focus:py-2">
@@ -43,8 +45,12 @@ export function AppShell({ error = false }: { error?: boolean }) {
       <header className="sticky top-0 z-10 border-b-2 border-ink bg-paper">
         <MetroLineStripe className="h-1" />
         <div className="mx-auto flex max-w-5xl xl:max-w-7xl flex-col gap-2 px-4 pt-3 md:flex-row md:items-center md:justify-between md:gap-6 md:py-3">
-          <Wordmark />
-          <nav aria-label="Main" className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
+          <div className="flex items-center justify-between gap-3">
+            <Wordmark />
+            <SoundToggle className="inline-flex md:hidden" />
+          </div>
+          <div className="flex min-w-0 items-center gap-3">
+          <nav aria-label="Main" className="-mx-4 min-w-0 overflow-x-auto px-4 md:mx-0 md:px-0">
             <ul className="flex gap-1 pb-2 md:pb-0">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -68,6 +74,8 @@ export function AppShell({ error = false }: { error?: boolean }) {
               ))}
             </ul>
           </nav>
+          <SoundToggle className="hidden md:inline-flex" />
+          </div>
         </div>
       </header>
       <main id="main" className="mx-auto w-full max-w-5xl xl:max-w-7xl flex-1 px-4 py-10 md:py-14">

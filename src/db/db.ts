@@ -25,6 +25,12 @@ export interface Settings {
   reviewClearedDays?: string[];
   /** New words a day from vocabulary decks (5, 10 or 20). Undefined means 10. */
   newWordsPerDay?: number;
+  /** Sound effects off entirely. Undefined means sounds on. */
+  soundMuted?: boolean;
+  /** Sound-effect volume, 0–1. Undefined means 0.6. */
+  soundVolume?: number;
+  /** A small click on every button and link. Undefined means off. */
+  clickSounds?: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
