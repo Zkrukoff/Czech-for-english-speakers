@@ -1,4 +1,5 @@
 import { Link, Navigate } from 'react-router-dom';
+import { useGate } from '@/db/flashcards';
 import { course } from '@/content';
 import { LineBadge, TileGrid } from '@/components/ui';
 import { useDueSummary } from '@/db/useDue';
@@ -25,11 +26,14 @@ export function HomePage() {
   const nextUnit = pos.nextLesson ? course.unitsById.get(pos.nextLesson.unitId) : undefined;
   const isNew = pos.practised === 0;
   const wide = useMediaQuery('(min-width: 1280px)');
+  const gate = useGate();
   // A brand-new learner (no profile, no progress) starts with onboarding.
   if (profile === null) return <Navigate to="/welcome" replace />;
 
+  // If the next lesson is still closed, the way on is the flashcards of the one before it.
+  const prevForGate = pos.nextLesson && !gate.isOpen(pos.nextLesson.id) ? gate.previous(pos.nextLesson.id) : undefined;
   const nextStop = pos.nextLesson && nextUnit && pos.current ? (
-    <Link to={`/lessons/${pos.nextLesson.id}`} className="card-link group board flex min-w-0 flex-col rounded-md border-2 border-ink p-5 sm:p-6">
+    <Link to={prevForGate ? `/lessons/${prevForGate.id}?step=flashcards` : `/lessons/${pos.nextLesson.id}`} className="card-link group board flex min-w-0 flex-col rounded-md border-2 border-ink p-5 sm:p-6">
       <span className="label-board text-line-b" lang="cs">Příští zastávka · next stop</span>
       <span lang="cs" className="poster mt-3 text-4xl text-line-b [overflow-wrap:anywhere] sm:text-5xl xl:text-3xl">{course.stopByUnit.get(nextUnit.id)!.stationInfo.name}</span>
       <span className="mt-4 font-display text-2xl font-extrabold leading-tight text-on-fill-light">{pos.nextLesson.title}</span>
@@ -37,7 +41,7 @@ export function HomePage() {
         {nextUnit.title} · lekce {pos.nextLesson.number}/{nextUnit.lessonList.length}
       </span>
       <span className="mt-5 inline-flex items-center gap-2 font-semibold text-line-b group-hover:underline">
-        {isNew ? 'Nastupovat · board here' : 'Pokračovat · continue'} <IconArrowRight size={18} />
+        {prevForGate ? <>Kartičky · flashcards for “{prevForGate.title}” open it</> : isNew ? 'Nastupovat · board here' : 'Pokračovat · continue'} <IconArrowRight size={18} />
       </span>
     </Link>
   ) : (

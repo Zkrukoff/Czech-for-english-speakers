@@ -4,7 +4,9 @@ import { NotFound } from '@/components/NotFound';
 import { GoalList } from '@/components/GoalList';
 import { useLessonProgress, useMissions, useStamps } from '@/db/hooks';
 import { completeMission, undoMission } from '@/db/wallet';
-import { IconArrowRight, IconDone, IconTerminus } from '@/components/icons';
+import { IconArrowRight, IconDone, IconLock, IconTerminus } from '@/components/icons';
+import { useGate } from '@/db/flashcards';
+import { lessonSetId } from '@/lib/lessonGate';
 import { Card, EnamelPlate, Stamp } from '@/components/ui';
 import { StationHeader } from '@/features/line/StationHeader';
 import { useRouteUnit } from './useRouteUnit';
@@ -17,6 +19,7 @@ const LINE_BG = { A: 'bg-line-a', B: 'bg-line-b', C: 'bg-line-c' } as const;
 export function UnitPage() {
   const unit = useRouteUnit();
   const lessons = useLessonProgress();
+  const gate = useGate();
   const missions = useMissions();
   const stamps = useStamps();
   const perStop = usePerStop();
@@ -44,17 +47,19 @@ export function UnitPage() {
             <span aria-hidden className={`absolute bottom-8 left-[19px] top-8 w-2 ${lineBg}`} />
             {unit.lessonList.map((l) => {
               const done = !!lessons.get(l.id)?.completedAt;
+              const locked = !gate.isOpen(l.id);
+              const cards = gate.passed(lessonSetId(l.id));
               return (
                 <li key={l.id} className="relative mb-3">
                   <Link to={`/lessons/${l.id}`} className="group flex items-center gap-4">
-                    <span className={`relative z-[1] flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[3px] border-ink font-mono text-sm font-bold ${done ? 'bg-ink text-paper' : 'bg-surface text-ink'}`}>
-                      {done ? <IconDone size={22} /> : String(l.number).padStart(2, '0')}
+                    <span className={`relative z-[1] flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[3px] border-ink font-mono text-sm font-bold ${done ? 'bg-ink text-paper' : locked ? 'border-dashed bg-paper text-ink-3' : 'bg-surface text-ink'}`}>
+                      {done ? <IconDone size={22} /> : locked ? <IconLock size={20} /> : String(l.number).padStart(2, '0')}
                     </span>
                     <span className="card card-link flex flex-1 items-center justify-between gap-3 px-4 py-3">
                       <span>
                         <span className="text-lg font-semibold text-ink">{l.title}</span>
                         <span className="block text-sm text-ink-3">
-                          {done ? 'Hotovo · practised · ' : ''}≈ {Math.max(1, Math.round(l.exercises.length / perStop))} stops
+                          {locked ? <>Opens after the flashcards before it · </> : done ? <>Hotovo · practised{cards ? ', flashcards 100 %' : ''} · </> : ''}≈ {Math.max(1, Math.round(l.exercises.length / perStop))} stops
                         </span>
                       </span>
                       <IconArrowRight size={18} className="shrink-0 text-ink-3 group-hover:text-ink" />

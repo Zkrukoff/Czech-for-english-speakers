@@ -2411,3 +2411,16 @@ Prices are from the providers' own pages (checked 9 Dec). Pražák's core spoken
    - keep the red háček?
    - do you have official line colour values, or keep today's?
 9. **Order:** start with stages 1–3 (no blockers) while Benzin and the voice are sorted out?
+
+### 14.13 Build status (branch `round-6`, not merged)
+
+- **Stage 1, sound — done.** `public/sounds/sounds.json` plus seven original placeholder sounds; header quick mute; volume, "Sound effects on" and "Click on every button" (off by default) in Settings. Nothing loads or plays before the first tap or key press. See `docs/SOUNDS.md`.
+- **Stage 2, magnetic stops — done.** Home line, strip map and the guides metro map. Mouse/trackpad only, off under reduced motion.
+- **Stage 3, learning — done.**
+  - **Flashcards** are step 05 of every Line A lesson: meaning, reverse, yes/no swipe (buttons and ←/→ too), listening (when a Czech voice exists) and a match card. A wrong card goes to the back; the set ends at 100%.
+  - **The gate:** a lesson opens when the previous lesson's set is passed. Lessons completed before the gate existed on a device, and lessons already started, stay open. A locked lesson links straight to the set before it (test-out). Review, grammar, guides and the exam are never gated.
+  - **Tap instead of type:** fill-the-ending, conjugate, translate and complete-the-dialogue items get ending/form/word tiles built from their own answers (a test checks that every tile answer passes the normal checker). Placed words can be dragged or moved with the arrow keys. "Type it instead" on every item; a Settings switch makes typing the default. The last two tile items of each lesson start as typing ("Last step: no tiles"), with "Use tiles instead".
+  - **Matching** corrects itself: a wrong pair shakes and you try again (counted in the stats), because every word is already tested by the other cards.
+  - **Reward:** a train runs to the next station, which lights up; the `unlock` sound plays.
+  - **Data:** Dexie v5 adds `flashcardSets` (additive); backups are version 5 and older backups still import.
+- **Still blocked:** Benzin and the new logo (font files and licence), the real sound set (the Farflung reference), the natural voice (approval for Google Cloud billing).

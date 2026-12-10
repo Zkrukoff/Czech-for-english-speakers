@@ -80,6 +80,29 @@
 
   --animate-rise: rise var(--dur-max) var(--ease-mech) both;
   --animate-punch: punch var(--dur-max) var(--ease-mech) both;
+  /* Round 6: flashcards and the unlock train. Reduced motion jumps to the end state. */
+  --animate-flip-in: flip-in 320ms var(--ease-mech) both;
+  --animate-shake: shake 300ms ease-in-out both;
+  --animate-train: train 1.6s cubic-bezier(.55,0,.25,1) 250ms both;
+  --animate-light-up: light-up 400ms var(--ease-mech) 1.75s both;
+  @keyframes flip-in {
+    from { opacity: 0; transform: perspective(800px) rotateY(-70deg); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: none; }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  @keyframes train {
+    from { transform: translateX(var(--train-from, 0)); }
+    to { transform: translateX(var(--train-to, 0)); }
+  }
+  @keyframes light-up {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+    100% { transform: scale(1); background-color: var(--line-b); }
+  }
   @keyframes rise {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: none; }

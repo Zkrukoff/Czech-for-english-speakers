@@ -1,6 +1,6 @@
 import { unitPath, unitCheckPath } from '@/lib/paths';
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { course, type Lesson } from '@/content';
 import { PageHeader } from '@/components/PageHeader';
 import { NotFound } from '@/components/NotFound';
@@ -19,12 +19,18 @@ import { IconArrowLeft, IconArrowRight, IconBook, IconHacek } from '@/components
 import { LineBadge } from '@/components/ui';
 import { LessonContext } from '@/features/lens/LessonContext';
 import { hasLens as hasLensMarkup } from '@/lib/lens';
+import { FlashcardSet } from '@/features/flashcards/FlashcardSet';
+import { gatedLessons, useGate } from '@/db/flashcards';
+import { lessonSetId } from '@/lib/lessonGate';
+import { toWord } from '@/lib/flashcards/build';
+import { IconLock } from '@/components/icons';
 
 const STEPS = [
   { id: 'explanation', label: 'Grammar' },
   { id: 'vocab', label: 'Vocabulary' },
   { id: 'dialogue', label: 'Dialogue' },
   { id: 'practice', label: 'Practice' },
+  { id: 'flashcards', label: 'Flashcards' },
 ] as const;
 type Step = (typeof STEPS)[number]['id'];
 
@@ -41,7 +47,17 @@ export function LessonPage() {
 
 function LessonView({ lesson }: { lesson: Lesson }) {
   const unit = course.unitsById.get(lesson.unitId)!;
-  const [step, setStep] = useState<Step>('explanation');
+  // The step lives in the URL (?step=flashcards), so links can open a step directly.
+  const [params, setParams] = useSearchParams();
+  const fromUrl = params.get('step');
+  const step: Step = STEPS.some((s) => s.id === fromUrl) ? (fromUrl as Step) : 'explanation';
+  const setStep = (s: Step) => setParams(s === 'explanation' ? {} : { step: s }, { replace: true });
+  const gate = useGate();
+  const setId = lessonSetId(lesson.id);
+  const following = gatedLessons[gatedLessons.findIndex((l) => l.id === lesson.id) + 1];
+  // Was the next lesson locked when this page opened? (It opens the moment the set is passed.)
+  const nextWasLocked = useRef<boolean | null>(null);
+  if (nextWasLocked.current === null && gate.state.gateFrom !== undefined && following) nextWasLocked.current = !gate.isOpen(following.id);
   const [outcomes, setOutcomes] = useState<ExerciseOutcome[] | null>(null);
   const [run, setRun] = useState(0);
   const onAnswer = useLessonAnswerHandler();
@@ -50,10 +66,16 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const stepIndex = STEPS.findIndex((s) => s.id === step);
   const nextLesson = unit.lessonList[lesson.number];
 
+  const open = gate.isOpen(lesson.id);
+  const words = useMemo(() => lesson.vocab.map(toWord), [lesson]);
+  const pool = useMemo(() => unit.lessonList.flatMap((l) => (l.id === lesson.id ? [] : l.vocab.map(toWord))), [unit, lesson.id]);
+  const afterSet = nextLesson ? { to: `/lessons/${nextLesson.id}`, label: `Next: ${nextLesson.title}` } : { to: unitCheckPath(unit.id), label: 'Unit check: what can you do now?' };
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (step !== 'practice') void markLessonStep(lesson.id, step);
-  }, [step, lesson.id]);
+    // Only once the gate has loaded: marking a step counts as starting the lesson, which keeps it open.
+    if (step !== 'practice' && step !== 'flashcards' && open && gate.loaded) void markLessonStep(lesson.id, step);
+  }, [step, lesson.id, open, gate.loaded]);
 
   const stop = course.stopByUnit.get(unit.id);
   const guideLinks = course.guideLinksByLesson.get(lesson.id) ?? [];
@@ -63,6 +85,27 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const grammarLinks = [...lesson.grammarRefs, ...lesson.grammarPreview]
     .map((r) => course.grammarBySkill.get(r))
     .filter((p) => p !== undefined);
+
+  if (!open) {
+    const prev = gate.previous(lesson.id);
+    return (
+      <>
+        <PageHeader eyebrow={`Lekce ${lesson.number} / ${unit.lessonList.length}`} title={lesson.title} />
+        <section className="card max-w-2xl p-6 sm:p-8" aria-labelledby="locked-h">
+          <p className="label-board flex items-center gap-2 text-ink-3"><IconLock size={16} /> <span lang="cs">Zatím zavřeno</span> · not open yet</p>
+          <h2 id="locked-h" className="mt-2 font-display text-2xl font-extrabold">Pass the flashcards for “{prev?.title}” first</h2>
+          <p className="mt-2 text-ink-2">
+            Each lesson opens when you get every card of the lesson before it right. Wrong cards just come round again, so it's a few minutes, not a test you can fail.
+          </p>
+          <p className="mt-2 text-ink-2">Already know it? You can go straight to the flashcards without doing that lesson.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            {prev && <Link to={`/lessons/${prev.id}?step=flashcards`} className="btn btn-primary">Flashcards: {prev.title} <IconArrowRight size={18} /></Link>}
+            <Link to={unitPath(unit.id)} className="btn btn-secondary">Back to the station</Link>
+          </div>
+        </section>
+      </>
+    );
+  }
 
   return (
     <>
@@ -127,7 +170,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             outcomes={outcomes}
             onAgain={() => { setOutcomes(null); setRun((r) => r + 1); }}
             decks={course.decks.filter((d) => d.units.includes(unit.id))}
-            next={nextLesson ? { to: `/lessons/${nextLesson.id}`, label: `Next: ${nextLesson.title}` } : { to: unitCheckPath(unit.id), label: 'Unit check: what can you do now?' }}
+            next={gate.passed(setId) ? afterSet : { to: `/lessons/${lesson.id}?step=flashcards`, label: nextLesson ? 'Next: flashcards (they open the next lesson)' : 'Next: the flashcards' }}
           />
         ) : (
           practice && <ExerciseRunner
@@ -137,6 +180,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             context="lesson"
             retryMissed
             finishSound="lesson-complete"
+            typeLast={2}
             onAnswer={onAnswer}
             onFinish={async (o) => {
               await completeLesson(lesson.id);
@@ -146,6 +190,22 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             }}
           />
         ))}
+
+      {step === 'flashcards' && (
+        <>
+          <p className="mb-5 max-w-2xl text-ink-2">
+            {words.length} words from this lesson. Get every card right to finish: a miss goes to the back and comes round again.
+            {following && nextWasLocked.current ? ' Finishing opens the next lesson.' : ''}
+          </p>
+          <FlashcardSet
+            setId={setId}
+            words={words}
+            pool={pool}
+            unlocks={following ? { to: `/lessons/${following.id}`, label: `Next: ${following.title}`, station: following.title, wasLocked: nextWasLocked.current === true } : undefined}
+            done={afterSet}
+          />
+        </>
+      )}
 
       {guideLinks.length > 0 && (step === 'explanation' || outcomes) && (
         <aside aria-labelledby="irl-heading" className="mt-10 border-t-2 border-ink pt-5">
@@ -162,7 +222,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         </aside>
       )}
 
-      {step !== 'practice' && (
+      {step !== 'practice' && step !== 'flashcards' && (
         <div className="mt-10 flex justify-between border-t border-rule pt-6">
           {stepIndex > 0 ? (
             <button type="button" onClick={() => setStep(STEPS[stepIndex - 1]!.id)} className="btn btn-quiet"><IconArrowLeft size={16} className="inline-block align-[-3px]" /> {STEPS[stepIndex - 1]!.label}</button>

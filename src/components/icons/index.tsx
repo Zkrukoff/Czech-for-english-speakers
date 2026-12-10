@@ -79,6 +79,14 @@ export const IconKey = (p: IconProps) => (
   </Icon>
 );
 
+export const IconLock = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="5" y="10.5" width="14" height="10" rx="1.5" />
+    <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+    <circle cx="12" cy="15.5" r="1.2" fill="currentColor" />
+  </Icon>
+);
+
 export const IconMetro = (p: IconProps) => (
   <Icon {...p}>
     <path d="M12 3.4c4.8 0 8.6 3.9 8.6 8.6s-3.8 8.6-8.6 8.6-8.6-3.9-8.6-8.6S7.2 3.4 12 3.4Z" />
@@ -189,5 +197,5 @@ export const IconClose = (p: IconProps) => (
 /** All icons, for the style guide. */
 export const ALL_ICONS = {
   IconTram, IconTicket, IconStamp, IconHacek, IconBeer, IconKey, IconMetro, IconSpeaker, IconArrowRight, IconArrowLeft,
-  IconExternal, IconUp, IconDone, IconOpen, IconTerminus, IconReview, IconSettings, IconMic, IconPin, IconBook, IconClose,
+  IconExternal, IconUp, IconDone, IconOpen, IconTerminus, IconReview, IconSettings, IconMic, IconPin, IconBook, IconClose, IconLock,
 };

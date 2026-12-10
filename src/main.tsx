@@ -9,6 +9,7 @@ import { getTheme } from './lib/theme';
 import { registerServiceWorker } from './lib/sw';
 import { loadPosterTrial } from './lib/posterFont';
 import { installSound } from './lib/sound/sound';
+import { ensureGateStart } from './db/flashcards';
 import './index.css';
 
 function render() {
@@ -31,6 +32,9 @@ migrateLegacyDatabase()
   .catch((e: unknown) => console.error('Could not copy progress from the previous version:', e))
   .then(() => ensureProfile(course.units.map((u) => ({ id: u.id, goalIds: u.canDo.map((g) => g.id) }))))
   .catch((e: unknown) => console.error('Could not set up the learner profile:', e))
+  // The flashcard gate starts now on this device; lessons finished before it stay open.
+  .then(() => ensureGateStart())
+  .catch((e: unknown) => console.error('Could not start the lesson gate:', e))
   .finally(render);
 
 // Sound effects: audio unlocks on the first tap or key press, never before.

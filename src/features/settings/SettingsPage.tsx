@@ -88,6 +88,7 @@ export function SettingsPage() {
         <section aria-labelledby="s-cz" className="space-y-4">
           <SectionNumber n={2} id="s-cz">Czech as it's spoken</SectionNumber>
           {toggle('Show how Pražáci actually say it', 'jak to říkají Pražáci', 'Spoken-Czech notes next to the textbook form: dobrej for dobrý, mlíko for mléko, dropped jsem.', s.showSpokenForms, (v) => updateSettings({ showSpokenForms: v }))}
+          {toggle('Type answers instead of tapping', 'psát místo ťukání', 'Practice shows word and ending tiles by default, with "Type it instead" on each item. Turn this on to start every item with the keyboard.', s.preferTyping === true, (v) => updateSettings({ preferTyping: v }))}
           {toggle('Require exact diacritics', 'přesná diakritika', '"kavu" for "kávu" is accepted and flagged when this is off; with it on, it counts as wrong.', s.strictDiacritics, (v) => updateSettings({ strictDiacritics: v }))}
         </section>
 

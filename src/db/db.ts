@@ -31,6 +31,8 @@ export interface Settings {
   soundVolume?: number;
   /** A small click on every button and link. Undefined means off. */
   clickSounds?: boolean;
+  /** Type answers instead of tapping tiles. Undefined means tiles. */
+  preferTyping?: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -120,6 +122,19 @@ export interface Stamp {
 
 /** A word or phrase the learner saved from daily life. Reviewed as "own:<id>". */
 /** One go at an exam task, in practice or inside a mock exam. Recordings are never stored. */
+/** A flashcard set the learner finished at 100% (round 6). One row per set. */
+export interface FlashcardSetResult {
+  /** "lesson:<lessonId>" or "recipe:<recipeId>". */
+  setId: string;
+  /** First time it was passed. */
+  passedAt: number;
+  /** Cards in the set, and wrong answers on the way to 100% (latest run). */
+  cards: number;
+  wrong: number;
+  /** Times passed. */
+  runs: number;
+}
+
 export interface ExamAttempt {
   id?: number;
   taskId: string;
@@ -166,7 +181,7 @@ export const DB_NAME = 'prazak';
 export const LEGACY_DB_NAMES = ['czech-for-english-speakers'] as const;
 
 /** The tables that hold learner data, in the order they are copied and backed up. */
-export const DATA_TABLES = ['settings', 'attempts', 'cards', 'lessonProgress', 'goalProgress', 'profile', 'missions', 'stamps', 'ownWords', 'examAttempts'] as const;
+export const DATA_TABLES = ['settings', 'attempts', 'cards', 'lessonProgress', 'goalProgress', 'profile', 'missions', 'stamps', 'ownWords', 'examAttempts', 'flashcardSets'] as const;
 
 /** The tables that existed in schema v1 (and in the legacy database). */
 export const V1_TABLES = ['settings', 'attempts', 'cards', 'lessonProgress', 'goalProgress'] as const;
@@ -183,6 +198,7 @@ export class PrazakDB extends Dexie {
   stamps!: EntityTable<Stamp, 'id'>;
   ownWords!: EntityTable<OwnWord, 'id'>;
   examAttempts!: EntityTable<ExamAttempt, 'id'>;
+  flashcardSets!: EntityTable<FlashcardSetResult, 'setId'>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -210,6 +226,10 @@ export class PrazakDB extends Dexie {
     // v4 (round 3, step 4): additive. Exam practice and mock results.
     this.version(4).stores({
       examAttempts: '++id, taskId, part, run, at',
+    });
+    // v5 (round 6): additive. Flashcard sets passed at 100%, which open the next lesson.
+    this.version(5).stores({
+      flashcardSets: 'setId, passedAt',
     });
   }
 }

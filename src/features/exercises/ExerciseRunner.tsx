@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Card } from '@/components/ui';
 import { RideProgress } from './RideProgress';
 import type { Exercise } from '@/content/schema';
+import type { Lesson } from '@/content';
 import { checkAnswer, isChoice, type CheckResult } from '@/lib/answers/check';
 import { recordAttempt, type AttemptContext } from '@/db/progress';
 import { useSettings } from '@/db/settings';
@@ -11,6 +12,15 @@ import { ChoiceInput } from './types/ChoiceInput';
 import { SpeakInput } from './types/SpeakInput';
 import { BuildSentenceInput } from './types/BuildSentenceInput';
 import { SelfCheckInput } from './types/SelfCheckInput';
+import { course } from '@/content';
+import { tapModeFor, type TapMode } from '@/lib/exercises/tiles';
+
+/** Each Line A exercise's lesson words, for tile decoys. Built on first use. */
+let vocabByExercise: Map<string, Lesson['vocab']> | undefined;
+function tapMode(exercise: Exercise): TapMode | null {
+  vocabByExercise ??= new Map(course.units.flatMap((u) => u.lessonList.flatMap((l) => l.exercises.map((e) => [e.id, l.vocab] as const))));
+  return tapModeFor(exercise, { vocab: vocabByExercise.get(exercise.id), verbsByLemma: course.verbsByLemma });
+}
 
 /** Types whose input submits by itself (a choice, or a self-assessment). */
 const SELF_SUBMITTING = new Set<Exercise['type']>(['caseSelect', 'chooseEnding', 'aspectChoice', 'minimalPair', 'multipleChoice', 'speak', 'selfCheck']);
@@ -39,6 +49,11 @@ interface Props {
   route?: string[];
   /** Ids of items mixed in from earlier lessons (interleaving), marked as such. */
   fromBefore?: Set<string>;
+  /**
+   * The last N exercises that have tiles start as typing ("no help" step, PLAN §14.12):
+   * producing the word is what makes it stick. Tiles stay one tap away.
+   */
+  typeLast?: number;
   /** Played when the last exercise is done; null for none. */
   finishSound?: SoundEvent | null;
 }
@@ -48,7 +63,7 @@ interface QueueItem {
   firstTry: boolean;
 }
 
-export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFinish, itemKeyOf, route, fromBefore, finishSound = 'set-complete' }: Props) {
+export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFinish, itemKeyOf, route, fromBefore, finishSound = 'set-complete', typeLast = 0 }: Props) {
   const settings = useSettings();
   const [queue, setQueue] = useState<QueueItem[]>(() => exercises.map((exercise) => ({ exercise, firstTry: true })));
   const [index, setIndex] = useState(0);
@@ -56,6 +71,9 @@ export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFi
   const [result, setResult] = useState<CheckResult | null>(null);
   const [outcomes, setOutcomes] = useState<ExerciseOutcome[]>([]);
   const continueRef = useRef<HTMLButtonElement>(null);
+  const [typeLastIds] = useState(() => new Set(typeLast > 0 ? exercises.filter((e) => tapMode(e)).slice(-typeLast).map((e) => e.id) : []));
+  /** Per item: did the learner switch between tiles and typing? */
+  const [switched, setSwitched] = useState(false);
   // After an answer, move focus to Continue so Enter moves on (the input it came from is now disabled).
   useEffect(() => {
     if (result) requestAnimationFrame(() => continueRef.current?.focus());
@@ -64,6 +82,9 @@ export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFi
   const item = queue[index];
   if (!item) return null;
   const { exercise } = item;
+  const tiles = tapMode(exercise);
+  const typingByDefault = settings.preferTyping === true || typeLastIds.has(exercise.id);
+  const tap = tiles && typingByDefault === switched ? tiles : null;
 
   async function submit(value = answer) {
     if (result) return next();
@@ -90,6 +111,7 @@ export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFi
     setIndex(index + 1);
     setAnswer('');
     setResult(null);
+    setSwitched(false);
   }
 
   return (
@@ -123,7 +145,18 @@ export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFi
         )}
         <ExercisePrompt exercise={exercise} />
         <div className="mt-5">
-          {exercise.type === 'caseSelect' ? (
+          {tap?.kind === 'choice' ? (
+            <ChoiceInput
+              options={tap.options}
+              chosen={result ? answer : undefined}
+              correct={tap.correct}
+              onChoose={(o) => submit(o)}
+              lang={tap.lang}
+              render={tap.ending ? (o) => <>–{o}</> : undefined}
+            />
+          ) : tap?.kind === 'words' ? (
+            <BuildSentenceInput key={`tiles-${exercise.id}-${index}`} tiles={tap.tiles} seed={exercise.id} lang={tap.lang} disabled={!!result} onChange={setAnswer} />
+          ) : exercise.type === 'caseSelect' ? (
             <div className="grid gap-2 sm:grid-cols-2">
               {exercise.options.map((o) => {
                 const chosen = result && answer === o;
@@ -177,6 +210,14 @@ export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFi
             />
           )}
         </div>
+        {tiles && !result && (
+          <p className="mt-4 flex flex-wrap items-center gap-x-3 text-sm text-ink-2">
+            {tap ? null : typeLastIds.has(exercise.id) && !switched && <span className="label-board text-ink-3">Last step: no tiles</span>}
+            <button type="button" onClick={() => { setSwitched((v) => !v); setAnswer(''); }} className="inline-flex min-h-11 items-center font-semibold text-vltava underline decoration-2 underline-offset-2">
+              {tap ? 'Type it instead' : 'Use tiles instead'}
+            </button>
+          </p>
+        )}
         </div>
       </Card>
 
@@ -188,7 +229,7 @@ export function ExerciseRunner({ exercises, context, retryMissed, onAnswer, onFi
             {index + 1 >= queue.length ? 'Finish' : 'Continue'}
           </button>
         ) : (
-          !SELF_SUBMITTING.has(exercise.type) && !isChoice(exercise) && (
+          !SELF_SUBMITTING.has(exercise.type) && !isChoice(exercise) && tap?.kind !== 'choice' && (
             <button type="button" onClick={() => submit()} disabled={!answer.trim()} className="btn btn-primary">
               Check
             </button>
