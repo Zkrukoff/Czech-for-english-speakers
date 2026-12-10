@@ -368,3 +368,19 @@ About 1,240 words in 15 topic decks (`content/words/*.json`), each with an Engli
 ## Round 3 · Step 4 A2 vocabulary
 
 About 420 more deck words (A2 pass), chosen by corpus frequency within the exam's topics, plus 79 new example sentences for words that moved into the 300 most frequent, e.g. *Až: Zavolám, až přijdu domů.*, *Prý bude stávka.*, *Zout se: Guests usually do, at home.* Please check the glosses, genders and aspects as for step 3.
+
+## Round 6 · Vaříme česky (cooking)
+
+Recipes in `content/cooking/recipes.json`. Steps use the informal imperative (*ty*), as in many family recipes; Czech cookbooks often use the 1st person plural instead (*nakrájíme*).
+
+| Where | Text | Question |
+|---|---|---|
+| all recipes | imperative *ty* forms (nakrájej, osol, přidej, vlož, peč, rozmixuj, vař, smaž, zamíchej, zalij, prolisuj, oloupej, nastrouhej, rozehřej, obal, nech, rozděl, potři, podávej) | Are these the forms a Czech recipe would use? Would *nakrájíme* (1pl) be the better model for learners? |
+| kulajda step 6 | *vař* for poaching the eggs | Is *vařit* natural here, or would a recipe say *připrav zastřená vejce*? |
+| svíčková step 2 | *osol* (then "brown it") | Recipes often say *maso prošpikuj slaninou a osol*; fine to leave the larding out? |
+| svíčková, guláš | *světlý ležák*, *výčepní pivo* (10°) | Natural ways to name the beer for a learner? |
+| guláš | *hovězí kližka* for "beef shin" | The usual cut for guláš? |
+| ovocné knedlíky | *polohrubá mouka* in tvarohové těsto | Is semi-coarse the usual flour, or *hrubá*? |
+| vánočka | "a vánočka that cracks means bad luck" | Is this the belief as people know it (some versions say a death in the family)? |
+| česnečka pairing | *minerálka* as the "hangover" pairing | Fair, or would a Czech find it odd? |
+| flashcards | verb glosses with "!" (e.g. *nakrájej* = "chop!") | Clear enough as a card? |

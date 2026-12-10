@@ -18,6 +18,7 @@ const NAV: { to: string; label: string; cs: string; end?: boolean; also?: string
   { to: '/sounds', label: 'Sounds', cs: 'Výslovnost' },
   { to: '/grammar', label: 'Grammar & verbs', cs: 'Mluvnice a slovesa', also: ['/verbs'] },
   { to: '/guides', label: 'Guides', cs: 'Průvodce' },
+  { to: '/cooking', label: 'Cooking', cs: 'Vaříme česky' },
   { to: '/wallet', label: 'Ticket wallet', cs: 'Jízdenky' },
   { to: '/settings', label: 'Settings', cs: 'Nastavení' },
 ];

@@ -2423,4 +2423,5 @@ Prices are from the providers' own pages (checked 9 Dec). Pražák's core spoken
   - **Matching** corrects itself: a wrong pair shakes and you try again (counted in the stats), because every word is already tested by the other cards.
   - **Reward:** a train runs to the next station, which lights up; the `unlock` sound plays.
   - **Data:** Dexie v5 adds `flashcardSets` (additive); backups are version 5 and older backups still import.
+- **Stage 4, cooking — done.** *Vaříme česky* at `/cooking` (in the main menu): svíčková, guláš, bramboráky, kulajda, česnečka, smažený sýr, ovocné knedlíky, vánočka. Ingredients in Czech and English, numbered steps that start with the Czech imperative, a drink pairing with the reason and an alcohol-free alternative, and a flashcard set per dish (not gated). Content in `content/cooking/recipes.json`, loaded only with these pages. Review questions in `content/REVIEW_NEEDED.md`.
 - **Still blocked:** Benzin and the new logo (font files and licence), the real sound set (the Farflung reference), the natural voice (approval for Google Cloud billing).

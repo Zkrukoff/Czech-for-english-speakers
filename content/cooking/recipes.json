@@ -1,0 +1,295 @@
+{
+  "$comment": "Vaříme česky (round 6). Traditional Czech dishes, written from standard home versions, serving 4. Steps highlight the Czech imperative (informal ty form, as in many Czech recipe books and family recipes). Every drink pairing says why, and every alcoholic one has a non-alcoholic alternative. All Czech awaits native review.",
+  "recipes": [
+    {
+      "id": "svickova",
+      "cs": "Svíčková na smetaně",
+      "en": "Beef sirloin in cream sauce",
+      "line": "B",
+      "occasion": "Sunday lunch and weddings. The dish Czech grandmothers are judged by.",
+      "serves": 4,
+      "minutes": 180,
+      "intro": "Slow-cooked beef with root vegetables, blended into a sweet-and-sour cream sauce. Served with bread dumplings, cranberries, whipped cream and a slice of lemon, all on one plate.",
+      "ingredients": [
+        { "cs": "hovězí maso", "en": "beef (sirloin or topside)", "amount": "800 g" },
+        { "cs": "mrkev", "en": "carrot", "amount": "2" },
+        { "cs": "petržel", "en": "parsley root", "amount": "1" },
+        { "cs": "celer", "en": "celeriac", "amount": "¼" },
+        { "cs": "cibule", "en": "onion", "amount": "1" },
+        { "cs": "máslo", "en": "butter", "amount": "50 g" },
+        { "cs": "bobkový list", "en": "bay leaf", "amount": "2" },
+        { "cs": "nové koření", "en": "allspice", "amount": "5 berries" },
+        { "cs": "pepř", "en": "black pepper", "amount": "10 peppercorns" },
+        { "cs": "ocet", "en": "vinegar", "amount": "2 tbsp" },
+        { "cs": "cukr", "en": "sugar", "amount": "1 tbsp" },
+        { "cs": "smetana ke šlehání", "en": "whipping cream (31%)", "amount": "250 ml" },
+        { "cs": "hladká mouka", "en": "plain flour", "amount": "1 tbsp" },
+        { "cs": "citron", "en": "lemon", "amount": "1" },
+        { "cs": "sůl", "en": "salt", "amount": "to taste" }
+      ],
+      "steps": [
+        { "verb": "nakrájej", "verbEn": "chop", "en": "the carrot, parsley root, celeriac and onion into small pieces." },
+        { "verb": "osol", "verbEn": "salt", "en": "the beef all over, then brown it on every side in the butter in a heavy pot. Take it out." },
+        { "verb": "přidej", "verbEn": "add", "en": "the vegetables to the pot and fry them for about 10 minutes, until golden." },
+        { "verb": "vlož", "verbEn": "put", "en": "the beef back in with the bay leaves, allspice, peppercorns, vinegar, sugar and 500 ml of water. Cover." },
+        { "verb": "peč", "verbEn": "bake", "en": "at 160 °C for about 2 hours, turning the beef once, until it is tender." },
+        { "verb": "rozmixuj", "verbEn": "blend", "en": "the vegetables with the cooking liquid until smooth, once the beef, bay leaves and whole spices are out." },
+        { "verb": "vař", "verbEn": "simmer", "en": "the sauce gently for 10 minutes after stirring in the cream mixed with the flour. Season with salt, sugar and lemon juice: it should taste sweet and sour." },
+        { "verb": "podávej", "verbEn": "serve", "en": "the sliced beef in the sauce with bread dumplings, cranberries, a spoon of whipped cream and a slice of lemon." }
+      ],
+      "pairing": {
+        "drink": { "cs": "světlý ležák", "en": "a Czech pale lager", "why": "Its bitterness and bubbles cut through the rich cream sauce, and its malt sweetness meets the sauce's own." },
+        "alt": { "cs": "nealkoholické pivo", "en": "alcohol-free beer", "why": "Czech breweries make good ones; you keep the bitter edge that balances the cream." }
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "gulas",
+      "cs": "Hovězí guláš",
+      "en": "Beef goulash",
+      "line": "C",
+      "occasion": "Every pub's lunch menu (polední menu), all year round.",
+      "serves": 4,
+      "minutes": 180,
+      "intro": "Not the Hungarian soup: a thick, dark stew where as much onion as beef melts into the sauce. Paprika for colour, caraway and marjoram for the Czech accent.",
+      "ingredients": [
+        { "cs": "hovězí kližka", "en": "beef shin", "amount": "800 g" },
+        { "cs": "cibule", "en": "onion", "amount": "600 g" },
+        { "cs": "sádlo", "en": "lard (or oil)", "amount": "3 tbsp" },
+        { "cs": "sladká paprika", "en": "sweet paprika", "amount": "2 tbsp" },
+        { "cs": "pálivá paprika", "en": "hot paprika", "amount": "1 tsp" },
+        { "cs": "rajčatový protlak", "en": "tomato purée", "amount": "1 tbsp" },
+        { "cs": "česnek", "en": "garlic", "amount": "3 cloves" },
+        { "cs": "kmín", "en": "caraway seeds", "amount": "1 tsp" },
+        { "cs": "majoránka", "en": "marjoram", "amount": "1 tsp" },
+        { "cs": "hladká mouka", "en": "plain flour", "amount": "1 tbsp" },
+        { "cs": "sůl", "en": "salt", "amount": "to taste" }
+      ],
+      "steps": [
+        { "verb": "nakrájej", "verbEn": "chop", "en": "the onions finely and the beef into 3 cm cubes." },
+        { "verb": "smaž", "verbEn": "fry", "en": "the onions slowly in the lard for about 20 minutes, until deep brown. This is where the flavour comes from." },
+        { "verb": "zamíchej", "verbEn": "stir", "en": "in both paprikas off the heat (paprika burns and turns bitter in seconds)." },
+        { "verb": "přidej", "verbEn": "add", "en": "the beef, salt and caraway, and fry for a few minutes." },
+        { "verb": "zalij", "verbEn": "pour over", "en": "water to just cover the meat. Cover and simmer for 2 to 2½ hours, adding a little water when it gets thick." },
+        { "verb": "prolisuj", "verbEn": "press", "en": "the garlic into the pot in the last 15 minutes, with the tomato purée and marjoram." },
+        { "verb": "zamíchej", "verbEn": "stir", "en": "in the flour mixed with a little cold water, and simmer for 5 more minutes until glossy." },
+        { "verb": "podávej", "verbEn": "serve", "en": "with bread dumplings and a few rings of raw onion on top." }
+      ],
+      "pairing": {
+        "drink": { "cs": "světlý ležák", "en": "a Czech pale lager", "why": "The classic pub pairing: cold, bitter and fizzy against a hot, sweet-spicy paprika sauce." },
+        "alt": { "cs": "Kofola", "en": "Kofola, the Czech herbal cola", "why": "Less sweet than cola, with a herbal bite that stands up to paprika. Ask for it on tap (točená)." }
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "bramboraky",
+      "cs": "Bramboráky",
+      "en": "Potato pancakes",
+      "line": "A",
+      "occasion": "Markets, fairs and home kitchens. Garlic and marjoram make them Czech.",
+      "serves": 4,
+      "minutes": 45,
+      "intro": "Grated raw potato with garlic and marjoram, fried thin and crisp. Eaten on their own, hot, standing up if you're at a market.",
+      "ingredients": [
+        { "cs": "brambory", "en": "floury potatoes", "amount": "1 kg" },
+        { "cs": "vejce", "en": "eggs", "amount": "2" },
+        { "cs": "česnek", "en": "garlic", "amount": "3 cloves" },
+        { "cs": "majoránka", "en": "marjoram", "amount": "1 tsp" },
+        { "cs": "kmín", "en": "caraway seeds", "amount": "½ tsp" },
+        { "cs": "hladká mouka", "en": "plain flour", "amount": "4–5 tbsp" },
+        { "cs": "sádlo", "en": "lard (or oil) for frying", "amount": "as needed" },
+        { "cs": "sůl", "en": "salt", "amount": "1 tsp" },
+        { "cs": "pepř", "en": "black pepper", "amount": "a pinch" }
+      ],
+      "steps": [
+        { "verb": "oloupej", "verbEn": "peel", "en": "the potatoes." },
+        { "verb": "nastrouhej", "verbEn": "grate", "en": "them finely and squeeze out as much liquid as you can." },
+        { "verb": "přidej", "verbEn": "add", "en": "the eggs, salt, pepper, marjoram and caraway." },
+        { "verb": "prolisuj", "verbEn": "press", "en": "in the garlic." },
+        { "verb": "zamíchej", "verbEn": "stir", "en": "in the flour, a spoon at a time, until the mixture holds together." },
+        { "verb": "rozehřej", "verbEn": "heat", "en": "a thin layer of lard in a frying pan." },
+        { "verb": "smaž", "verbEn": "fry", "en": "thin pancakes, about 3 minutes a side, until crisp and brown. Drain on kitchen paper." },
+        { "verb": "podávej", "verbEn": "serve", "en": "straight away, while they're crisp." }
+      ],
+      "pairing": {
+        "drink": { "cs": "výčepní pivo", "en": "a light draught beer (10°)", "why": "Lighter than a 12° lager, so it refreshes between greasy, garlicky bites without filling you up." },
+        "alt": { "cs": "jablečný mošt", "en": "cloudy apple juice", "why": "Its sharpness cuts the fat the way a squeeze of lemon would." }
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "kulajda",
+      "cs": "Kulajda",
+      "en": "Creamy dill and mushroom soup",
+      "line": "A",
+      "occasion": "A South Bohemian soup for mushroom season, now on menus everywhere.",
+      "serves": 4,
+      "minutes": 45,
+      "intro": "Potatoes and forest mushrooms in a sour cream soup, lifted with vinegar and fresh dill. A poached egg goes in each bowl.",
+      "ingredients": [
+        { "cs": "brambory", "en": "potatoes", "amount": "500 g" },
+        { "cs": "houby", "en": "mushrooms (fresh, or 20 g dried)", "amount": "200 g" },
+        { "cs": "smetana ke šlehání", "en": "whipping cream (31%)", "amount": "250 ml" },
+        { "cs": "hladká mouka", "en": "plain flour", "amount": "2 tbsp" },
+        { "cs": "vejce", "en": "eggs", "amount": "4" },
+        { "cs": "kopr", "en": "dill", "amount": "a bunch" },
+        { "cs": "ocet", "en": "vinegar", "amount": "2 tbsp" },
+        { "cs": "bobkový list", "en": "bay leaf", "amount": "1" },
+        { "cs": "nové koření", "en": "allspice", "amount": "3 berries" },
+        { "cs": "kmín", "en": "caraway seeds", "amount": "½ tsp" },
+        { "cs": "sůl", "en": "salt", "amount": "to taste" }
+      ],
+      "steps": [
+        { "verb": "oloupej", "verbEn": "peel", "en": "the potatoes and cut them into small cubes." },
+        { "verb": "vař", "verbEn": "boil", "en": "them in 1 litre of salted water with the bay leaf, allspice and caraway for 10 minutes." },
+        { "verb": "přidej", "verbEn": "add", "en": "the sliced mushrooms and cook for 10 more minutes." },
+        { "verb": "zamíchej", "verbEn": "stir", "en": "the flour into the cream until smooth, then pour it into the soup, stirring all the time. Simmer for 5 minutes." },
+        { "verb": "osol", "verbEn": "salt", "en": "the soup and sharpen it with vinegar: kulajda should taste clearly sour." },
+        { "verb": "vař", "verbEn": "poach", "en": "the eggs separately in barely simmering water with a dash of vinegar, about 3 minutes." },
+        { "verb": "přidej", "verbEn": "add", "en": "plenty of chopped dill just before serving; it loses its taste if it boils." },
+        { "verb": "podávej", "verbEn": "serve", "en": "with an egg in each bowl." }
+      ],
+      "pairing": {
+        "drink": { "cs": "Müller-Thurgau", "en": "a dry Moravian white wine (Müller-Thurgau)", "why": "Fresh acidity to match the vinegar, and a light flowery taste that suits the dill." },
+        "alt": { "cs": "bezinková limonáda", "en": "elderflower lemonade", "why": "Elderflower is a Czech summer staple; its floral sweetness rounds off the sour cream." }
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "cesnecka",
+      "cs": "Česnečka",
+      "en": "Garlic soup",
+      "line": "C",
+      "occasion": "The famous morning-after soup, and a winter cold remedy.",
+      "serves": 4,
+      "minutes": 30,
+      "intro": "A thin potato broth with a lot of raw garlic stirred in at the end, poured over grated cheese and topped with crisp fried bread.",
+      "ingredients": [
+        { "cs": "brambory", "en": "potatoes", "amount": "4" },
+        { "cs": "česnek", "en": "garlic", "amount": "6–8 cloves" },
+        { "cs": "kmín", "en": "caraway seeds", "amount": "1 tsp" },
+        { "cs": "majoránka", "en": "marjoram", "amount": "1 tsp" },
+        { "cs": "máslo", "en": "butter", "amount": "2 tbsp" },
+        { "cs": "chléb", "en": "bread", "amount": "4 slices" },
+        { "cs": "sýr", "en": "cheese (Edam)", "amount": "100 g" },
+        { "cs": "sůl", "en": "salt", "amount": "to taste" }
+      ],
+      "steps": [
+        { "verb": "oloupej", "verbEn": "peel", "en": "the potatoes and cut them into small cubes." },
+        { "verb": "vař", "verbEn": "boil", "en": "them in 1 litre of salted water with the caraway for about 15 minutes, until soft." },
+        { "verb": "prolisuj", "verbEn": "press", "en": "the garlic into the pot off the heat, and add the marjoram. Don't boil it: raw garlic is the point." },
+        { "verb": "nakrájej", "verbEn": "cut", "en": "the bread into cubes." },
+        { "verb": "smaž", "verbEn": "fry", "en": "the cubes in the butter until crisp." },
+        { "verb": "nastrouhej", "verbEn": "grate", "en": "the cheese into the bowls." },
+        { "verb": "podávej", "verbEn": "serve", "en": "the hot soup poured over the cheese, with the croutons on top." }
+      ],
+      "pairing": {
+        "drink": { "cs": "minerálka", "en": "sparkling mineral water", "why": "Česnečka is the hangover cure; what you need with it is water. Czech spa waters are naturally fizzy and salty." },
+        "alt": { "cs": "čaj s citronem", "en": "tea with lemon", "why": "If you're eating it for a cold, not a hangover." }
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "smazeny-syr",
+      "cs": "Smažený sýr",
+      "en": "Fried cheese",
+      "line": "B",
+      "occasion": "Student canteens, beer gardens and festival stands. Czech comfort food.",
+      "serves": 4,
+      "minutes": 25,
+      "intro": "A thick slice of Edam, breaded twice and fried until it melts inside. Always with tartar sauce, and with chips or boiled potatoes.",
+      "ingredients": [
+        { "cs": "sýr", "en": "Edam, in 1.5 cm slices", "amount": "4 slices (about 120 g each)" },
+        { "cs": "hladká mouka", "en": "plain flour", "amount": "100 g" },
+        { "cs": "vejce", "en": "eggs", "amount": "2" },
+        { "cs": "strouhanka", "en": "breadcrumbs", "amount": "150 g" },
+        { "cs": "olej", "en": "oil for frying", "amount": "about 500 ml" },
+        { "cs": "tatarská omáčka", "en": "tartar sauce", "amount": "to serve" },
+        { "cs": "sůl", "en": "salt", "amount": "a pinch" }
+      ],
+      "steps": [
+        { "verb": "rozehřej", "verbEn": "heat", "en": "the oil, about 2 cm deep, to 170 °C." },
+        { "verb": "obal", "verbEn": "coat", "en": "each slice in flour, then in egg beaten with the salt, then in breadcrumbs." },
+        { "verb": "obal", "verbEn": "coat", "en": "them a second time in egg and breadcrumbs, so the cheese can't leak out." },
+        { "verb": "smaž", "verbEn": "fry", "en": "for 1 to 2 minutes a side, until golden. Any longer and the cheese escapes." },
+        { "verb": "nech", "verbEn": "let", "en": "them drain on kitchen paper for a minute." },
+        { "verb": "podávej", "verbEn": "serve", "en": "at once with tartar sauce and chips or boiled potatoes." }
+      ],
+      "pairing": {
+        "drink": { "cs": "světlý ležák", "en": "a Czech pale lager", "why": "Bubbles and bitterness scrub away the fried crust and melted cheese between bites." },
+        "alt": { "cs": "Kofola", "en": "Kofola, the Czech herbal cola", "why": "The canteen classic: bitter-herbal enough not to add to the richness." }
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "ovocne-knedliky",
+      "cs": "Ovocné knedlíky",
+      "en": "Fruit dumplings",
+      "line": "A",
+      "occasion": "Summer, when strawberries, apricots and plums are in season. A sweet main course.",
+      "serves": 4,
+      "minutes": 50,
+      "intro": "Soft curd-cheese dough wrapped round whole fruit, boiled, then covered in melted butter, grated quark and sugar. Yes, as lunch.",
+      "ingredients": [
+        { "cs": "tvaroh", "en": "quark (curd cheese)", "amount": "250 g, plus 100 g to serve" },
+        { "cs": "vejce", "en": "egg", "amount": "1" },
+        { "cs": "máslo", "en": "butter", "amount": "30 g soft, plus 100 g to serve" },
+        { "cs": "polohrubá mouka", "en": "semi-coarse flour", "amount": "150 g" },
+        { "cs": "jahody", "en": "strawberries (or apricots, plums)", "amount": "12" },
+        { "cs": "cukr", "en": "sugar", "amount": "to serve" },
+        { "cs": "sůl", "en": "salt", "amount": "a pinch" }
+      ],
+      "steps": [
+        { "verb": "zamíchej", "verbEn": "mix", "en": "the quark, egg, soft butter, salt and flour into a soft dough." },
+        { "verb": "nech", "verbEn": "let", "en": "the dough rest in the fridge for 15 minutes." },
+        { "verb": "vlož", "verbEn": "put", "en": "a fruit on a flattened twelfth of the dough and close it into a smooth ball." },
+        { "verb": "vař", "verbEn": "boil", "en": "the dumplings in gently simmering salted water for about 8 minutes, until they float and then a little longer." },
+        { "verb": "nastrouhej", "verbEn": "grate", "en": "the extra quark." },
+        { "verb": "podávej", "verbEn": "serve", "en": "with melted butter poured over, grated quark and plenty of sugar." }
+      ],
+      "pairing": {
+        "drink": { "cs": "studené mléko", "en": "a glass of cold milk", "why": "What Czech children are given with it: cool and plain next to hot fruit and butter." },
+        "alt": { "cs": "Melta", "en": "Melta, a Czech grain coffee", "why": "The caffeine-free cereal coffee of every Czech grandmother's kitchen; its toasty taste suits the buttered dough." }
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "vanocka",
+      "cs": "Vánočka",
+      "en": "Christmas braided bread",
+      "line": "C",
+      "occasion": "Christmas. Tradition says a vánočka that cracks while baking means bad luck.",
+      "serves": 10,
+      "minutes": 180,
+      "intro": "A sweet yeast bread with lemon zest and raisins, braided from nine strands in three layers (four, three, two) and scattered with almonds.",
+      "ingredients": [
+        { "cs": "polohrubá mouka", "en": "semi-coarse flour", "amount": "500 g" },
+        { "cs": "droždí", "en": "fresh yeast", "amount": "40 g" },
+        { "cs": "cukr", "en": "sugar", "amount": "80 g" },
+        { "cs": "mléko", "en": "milk, lukewarm", "amount": "250 ml" },
+        { "cs": "žloutky", "en": "egg yolks", "amount": "2, plus 1 egg to glaze" },
+        { "cs": "máslo", "en": "butter, soft", "amount": "120 g" },
+        { "cs": "citron", "en": "lemon (zest)", "amount": "1" },
+        { "cs": "rozinky", "en": "raisins", "amount": "80 g" },
+        { "cs": "mandle", "en": "flaked almonds", "amount": "40 g" },
+        { "cs": "sůl", "en": "salt", "amount": "a pinch" }
+      ],
+      "steps": [
+        { "verb": "zamíchej", "verbEn": "stir", "en": "the yeast with a spoon of the sugar into a little of the warm milk." },
+        { "verb": "nech", "verbEn": "let", "en": "it froth for 10 minutes." },
+        { "verb": "přidej", "verbEn": "add", "en": "it to the flour with the rest of the sugar and milk, the salt, lemon zest, yolks and butter. Knead for 10 minutes into a smooth dough, then knead in the raisins." },
+        { "verb": "nech", "verbEn": "let", "en": "it rise, covered, for 1 to 1½ hours, until doubled." },
+        { "verb": "rozděl", "verbEn": "divide", "en": "the dough into nine strands. Braid four, lay a braid of three on top, then a twist of two. Pin it with wooden skewers so it holds." },
+        { "verb": "nech", "verbEn": "let", "en": "it rise again for 30 minutes." },
+        { "verb": "potři", "verbEn": "brush", "en": "it with beaten egg and scatter over the almonds." },
+        { "verb": "peč", "verbEn": "bake", "en": "at 170 °C for 45 to 50 minutes. Cover it with foil if it browns too fast." },
+        { "verb": "nech", "verbEn": "let", "en": "it cool before you slice it." }
+      ],
+      "pairing": {
+        "drink": { "cs": "svařák", "en": "mulled wine", "why": "The Christmas-market drink: its cinnamon and clove meet the lemon and raisins in the bread." },
+        "alt": { "cs": "dětský punč", "en": "children's punch", "why": "The hot fruit punch every Christmas market sells next to the svařák." }
+      },
+      "nativeReviewed": false
+    }
+  ]
+}
